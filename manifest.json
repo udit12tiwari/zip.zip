@@ -1,0 +1,59 @@
+{
+  "name": "ExpenseApp - Modern Expense Tracker",
+  "short_name": "ExpenseApp",
+  "version": "4.5.0",
+  "description": "Track your expenses with advanced analytics and budget management",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#667eea",
+  "orientation": "portrait",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["finance", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Add Expense",
+      "short_name": "Add",
+      "description": "Quickly add a new expense",
+      "url": "./index.html",
+      "icons": []
+    },
+    {
+      "name": "All Expenses",
+      "short_name": "Expenses",
+      "description": "View all recorded expenses",
+      "url": "./allexpense.html",
+      "icons": []
+    },
+    {
+      "name": "View Analytics",
+      "short_name": "Analytics",
+      "description": "View expense analytics",
+      "url": "./analytics.html",
+      "icons": []
+    },
+    {
+      "name": "Admin Panel",
+      "short_name": "Admin",
+      "description": "Manage app settings and categories",
+      "url": "./admin.html",
+      "icons": []
+    },
+    {
+      "name": "Backup & Restore",
+      "short_name": "Backup",
+      "description": "Backup or restore your expense data",
+      "url": "./backup.html",
+      "icons": []
+    }
+  ]
+}

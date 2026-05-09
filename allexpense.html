@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 All Expenses - ExpenseApp</title>
+    <meta name="description" content="View, filter, and analyze all your expenses with powerful search and export features">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/allexpense.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="allexpense">
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <button class="sidebar-overlay" type="button" onclick="closeSidebar()" aria-label="Close sidebar overlay"></button>
+    
+    <!-- Main Layout Container -->
+    <div class="layout-container">
+        <!-- Sidebar Component -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-wallet"></i>
+                    <span>ExpenseApp</span>
+                </div>
+                <button class="sidebar-close" onclick="closeSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="allexpense.html" class="nav-link active">
+                    <i class="fas fa-list"></i>
+                    <span>All Expenses</span>
+                </a>
+                <a href="analytics.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="backup.html" class="nav-link">
+                    <i class="fas fa-database"></i>
+                    <span>Backup & Restore</span>
+                </a>
+                
+                <div class="nav-divider"></div>
+                
+                <div class="nav-section-title">Settings</div>
+                <a href="admin.html" class="nav-link">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Admin Panel</span>
+                </a>
+                <button class="nav-link" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                    <span>Toggle Theme</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="app-version">
+                    <i class="fas fa-code"></i>
+                    <span>Version 4.5.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">📊 All Expenses Hub</h1>
+                    <p class="page-subtitle">Comprehensive expense management with advanced filters & export</p>
+                </div>
+                <div class="header-right">
+                    <div class="digital-clock">
+                        <div class="clock-time" id="clockTime">--:--:--</div>
+                        <div class="clock-date" id="clockDate">Loading...</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Export Actions Toolbar -->
+            <div style="display: flex; gap: 1rem; padding: 1rem; background: var(--surface); border-bottom: 1px solid var(--border); margin-bottom: 1rem;">
+                    <button class="btn btn-secondary" onclick="exportExpenses()">
+                        <i class="fas fa-download"></i> Full Export
+                    </button>
+                    <button class="btn btn-success" id="budgetExportBtn" onclick="exportBudgetExpenses()" style="display:none">
+                        <i class="fas fa-filter"></i> Budget Export
+                    </button>
+                    <button class="btn btn-primary" onclick="openExportModal()">
+                        <i class="fas fa-file-export"></i> Custom Export
+                    </button>
+            </div>
+
+            <!-- Budget View Toolbar -->
+            <div class="budget-view-toolbar" id="allExpBudgetViewToolbar">
+                <div class="budget-view-toggle" aria-label="Budget View Selector">
+                    <button class="budget-view-btn active" id="allExpBudgetViewMonthlyBtn" aria-pressed="true">Monthly</button>
+                    <button class="budget-view-btn" id="allExpBudgetViewCustomBtn" aria-pressed="false" style="display:none">Custom</button>
+                </div>
+                <span class="budget-view-context" id="allExpBudgetViewContext" style="display:none"></span>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Expenses</p>
+                        <h3 class="stat-value" id="totalExpenses">0</h3>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Amount</p>
+                        <h3 class="stat-value" id="totalAmount">₹0</h3>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Average Expense</p>
+                        <h3 class="stat-value" id="avgExpense">₹0</h3>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Highest Expense</p>
+                        <h3 class="stat-value" id="highestExpense">₹0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact Filter Bar -->
+            <div class="content-flex-container">
+                <!-- Filters Section -->
+                <div class="filters-card" id="filtersCard">
+                    <div class="card-header">
+                        <h2><i class="fas fa-filter"></i> Filters</h2>
+                        <div class="header-actions-group">
+                            <button class="btn btn-sm btn-secondary" onclick="resetFilters()">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body filters-body">
+                        <div class="filter-bar">
+                            <!-- Time Period Pill -->
+                            <div class="filter-pill" id="filterPillTime">
+                                <button class="pill-btn" onclick="toggleFilterDropdown('time')">
+                                    <i class="fas fa-calendar"></i> Time Period
+                                    <i class="fas fa-chevron-down pill-arrow"></i>
+                                </button>
+                                <div class="pill-dropdown" id="dropdown-time">
+                                    <div class="filter-buttons">
+                                        <button class="filter-btn active" data-period="all" onclick="applyTimeFilter('all')">
+                                            <i class="fas fa-infinity"></i> All Time
+                                        </button>
+                                        <button class="filter-btn" data-period="today" onclick="applyTimeFilter('today')">
+                                            <i class="fas fa-calendar-day"></i> Today
+                                        </button>
+                                        <button class="filter-btn" data-period="week" onclick="applyTimeFilter('week')">
+                                            <i class="fas fa-calendar-week"></i> This Week
+                                        </button>
+                                        <button class="filter-btn" data-period="month" onclick="applyTimeFilter('month')">
+                                            <i class="fas fa-calendar-alt"></i> This Month
+                                        </button>
+                                        <button class="filter-btn" data-period="lastMonth" onclick="applyTimeFilter('lastMonth')">
+                                            <i class="fas fa-history"></i> Last Month
+                                        </button>
+                                        <button class="filter-btn" data-period="custom" onclick="toggleCustomDate()">
+                                            <i class="fas fa-calendar-check"></i> Custom
+                                        </button>
+                                    </div>
+                                    <!-- Custom Date Range (shown when Custom is clicked) -->
+                                    <div id="customDateRow" style="display: none; margin-top: 0.75rem;">
+                                        <div class="date-range-inputs">
+                                            <input type="date" id="startDate" class="date-input" onchange="applyFilters()">
+                                            <span class="date-separator">to</span>
+                                            <input type="date" id="endDate" class="date-input" onchange="applyFilters()">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Categories Pill -->
+                            <div class="filter-pill" id="filterPillCategory">
+                                <button class="pill-btn" onclick="toggleFilterDropdown('category')">
+                                    <i class="fas fa-tags"></i> Categories
+                                    <i class="fas fa-chevron-down pill-arrow"></i>
+                                </button>
+                                <div class="pill-dropdown" id="dropdown-category">
+                                    <div class="filter-chips" id="categoryFilters">
+                                        <button class="chip-btn active" data-category="all" onclick="applyCategoryFilter('all')">
+                                            <i class="fas fa-list"></i> All
+                                        </button>
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Method Pill -->
+                            <div class="filter-pill" id="filterPillPayment">
+                                <button class="pill-btn" onclick="toggleFilterDropdown('payment')">
+                                    <i class="fas fa-credit-card"></i> Payment
+                                    <i class="fas fa-chevron-down pill-arrow"></i>
+                                </button>
+                                <div class="pill-dropdown" id="dropdown-payment">
+                                    <div class="filter-chips" id="paymentFilters">
+                                        <button class="chip-btn active" data-payment="all" onclick="applyPaymentFilter('all')">
+                                            <i class="fas fa-wallet"></i> All
+                                        </button>
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Search Pill -->
+                            <div class="filter-pill" id="filterPillSearch">
+                                <button class="pill-btn" onclick="toggleFilterDropdown('search')">
+                                    <i class="fas fa-search"></i> Search
+                                    <i class="fas fa-chevron-down pill-arrow"></i>
+                                </button>
+                                <div class="pill-dropdown pill-dropdown-right" id="dropdown-search">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchInput" placeholder="Search by name, category, notes..." oninput="applyFilters()">
+                                        <button class="search-clear" onclick="clearSearch()" style="display: none;">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sort Pill -->
+                            <div class="filter-pill" id="filterPillSort">
+                                <button class="pill-btn" onclick="toggleFilterDropdown('sort')">
+                                    <i class="fas fa-sort"></i> Sort
+                                    <i class="fas fa-chevron-down pill-arrow"></i>
+                                </button>
+                                <div class="pill-dropdown pill-dropdown-right" id="dropdown-sort">
+                                    <select id="sortSelect" class="sort-select" onchange="handleSortChange()">
+                                        <option value="date-desc">Latest First (Date & Time)</option>
+                                        <option value="date-asc">Oldest First (Date & Time)</option>
+                                        <option value="amount-desc">Highest Amount</option>
+                                        <option value="amount-asc">Lowest Amount</option>
+                                        <option value="name-asc">Name A-Z</option>
+                                        <option value="name-desc">Name Z-A</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- More Button (for overflow on smaller screens) -->
+                            <div class="filter-pill filter-pill-more" id="filterPillMore" style="display: none;">
+                                <button class="pill-btn pill-btn-more" onclick="toggleFilterDropdown('more')">
+                                    <i class="fas fa-ellipsis-h"></i> More
+                                    <i class="fas fa-chevron-down pill-arrow"></i>
+                                </button>
+                                <div class="pill-dropdown pill-dropdown-more" id="dropdown-more">
+                                    <!-- Overflow pills will be moved here by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Amount Range Pill -->
+                            <div class="filter-pill" id="filterPillAmount">
+                                <button class="pill-btn" onclick="toggleFilterDropdown('amount')">
+                                    <i class="fas fa-rupee-sign"></i> Amount
+                                    <i class="fas fa-chevron-down pill-arrow"></i>
+                                </button>
+                                <div class="pill-dropdown pill-dropdown-right" id="dropdown-amount">
+                                    <div class="amount-range-inputs">
+                                        <input type="number" id="minAmount" placeholder="Min ₹" class="amount-input" oninput="applyFilters()">
+                                        <span class="amount-separator">-</span>
+                                        <input type="number" id="maxAmount" placeholder="Max ₹" class="amount-input" oninput="applyFilters()">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Expenses List -->
+                <div class="expenses-card">
+                    <div class="card-header">
+                        <h2>
+                            <i class="fas fa-receipt"></i> 
+                            Expenses (<span id="expenseCount">0</span>)
+                        </h2>
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="list" onclick="changeView('list')">
+                                <i class="fas fa-list"></i>
+                            </button>
+                            <button class="view-btn" data-view="table" onclick="changeView('table')">
+                                <i class="fas fa-table"></i>
+                            </button>
+                            <button class="view-btn" data-view="grid" onclick="changeView('grid')">
+                                <i class="fas fa-th"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="expensesList" class="expenses-list-view">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>No expenses found</p>
+                                <small>Try adjusting your filters or add new expenses</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>               
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div class="modal" id="editExpenseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Expense</h3>
+                <button class="modal-close" onclick="closeEditModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editExpenseForm" class="expense-form">
+                    <input type="hidden" id="editExpenseId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editExpenseAmount">
+                                <i class="fas fa-rupee-sign"></i> Amount*
+                            </label>
+                            <input type="number" id="editExpenseAmount" required step="0.01" min="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="editExpenseDate">
+                                <i class="fas fa-calendar"></i> Date*
+                            </label>
+                            <input type="date" id="editExpenseDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editExpenseTime">
+                                <i class="fas fa-clock"></i> Time* (24hr)
+                            </label>
+                            <input type="time" id="editExpenseTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editExpenseName">
+                                <i class="fas fa-align-left"></i> Name*
+                            </label>
+                            <input type="text" id="editExpenseName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editExpenseCategory">
+                                <i class="fas fa-tags"></i> Category*
+                            </label>
+                            <select id="editExpenseCategory" required>
+                                <option value="">Select Category</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editExpenseSubcategory">
+                                <i class="fas fa-sitemap"></i> Subcategory
+                            </label>
+                            <select id="editExpenseSubcategory">
+                                <option value="">Select Subcategory (Optional)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editExpensePayment">
+                            <i class="fas fa-credit-card"></i> Payment Method
+                        </label>
+                        <select id="editExpensePayment">
+                            <option value="">Select Payment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editExpenseNotes">
+                            <i class="fas fa-sticky-note"></i> Notes
+                        </label>
+                        <textarea id="editExpenseNotes" rows="2"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveEditedExpense()">
+                    <i class="fas fa-save"></i> Update
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-export"></i> Custom Export</h3>
+                <button class="modal-close" onclick="closeExportModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <div class="export-section">
+                        <h4><i class="fas fa-check-square"></i> Select Fields to Export</h4>
+                        <div class="field-checkboxes">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="field_date" checked> Date
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="field_time" checked> Time
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="field_name" checked> Name
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="field_amount" checked> Amount
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="field_category" checked> Category
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="field_subcategory" checked> Subcategory
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="field_paymentMethod" checked> Payment Method
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="field_notes"> Notes
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="field_timestamp"> Timestamp
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="export-section">
+                        <h4><i class="fas fa-file-alt"></i> Export Format</h4>
+                        <div class="format-buttons">
+                            <button class="format-btn active" data-format="json" onclick="selectFormat('json')">
+                                <i class="fas fa-code"></i> JSON
+                            </button>
+                            <button class="format-btn" data-format="csv" onclick="selectFormat('csv')">
+                                <i class="fas fa-file-csv"></i> CSV
+                            </button>
+                            <button class="format-btn" data-format="excel" onclick="selectFormat('excel')">
+                                <i class="fas fa-file-excel"></i> Excel (XLSX)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="export-section">
+                        <h4><i class="fas fa-eye"></i> Preview</h4>
+                        <div class="export-preview" id="exportPreview">
+                            <pre><code>Select fields and click Generate Preview</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="generatePreview()">
+                    <i class="fas fa-eye"></i> Generate Preview
+                </button>
+                <button class="btn btn-primary" onclick="executeExport()">
+                    <i class="fas fa-download"></i> Download Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <!-- Auto-restore backup data from server on first load -->
+    <script src="js/auto-restore.js"></script>
+
+    <script src="js/config.js"></script>
+    <script src="js/config-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/expense-tracker.js"></script>
+    <script src="js/expense-operations.js"></script>
+    <script src="js/allexpense.js"></script>
+</body>
+</html>

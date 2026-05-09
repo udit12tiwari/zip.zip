@@ -1,0 +1,77 @@
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.sublime-workspace
+*.sublime-project
+*.code-workspace
+
+# Node modules (if using npm)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Temporary files
+temp/*
+tmp/*
+*.tmp
+*.temp
+*.log
+
+# Test files (not for production)
+TEST_RESULTS.html
+test-*.json
+*.test.js.snap
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs (if added later)
+dist/
+build/
+out/
+*.min.js
+*.min.css
+
+# Package manager lock files (optional to ignore)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Backup files
+*-backup-*.json
+*.bak
+*.backup
+
+# Cache directories
+.cache/
+.parcel-cache/
+.npm/
+.eslintcache
+
+# Coverage directory
+coverage/
+.nyc_output/
+
+# User data (expense data stored locally)
+expense-tracker-data.json
+expenseapp-backup.json
+
+# Mac specific
+.AppleDouble
+.LSOverride
+prompt.txt

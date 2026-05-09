@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Analytics - ExpenseApp</title>
+    <meta name="description" content="Comprehensive expense analytics with charts and insights">
+    <meta name="theme-color" content="#667eea">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/analytics.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js from multiple CDN sources with fallback -->
+    <script src="https://unpkg.com/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="analytics">
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <button class="sidebar-overlay" type="button" onclick="closeSidebar()" aria-label="Close sidebar overlay"></button>
+    
+    <!-- Main Layout Container -->
+    <div class="layout-container">
+        <!-- Sidebar Component -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-wallet"></i>
+                    <span>ExpenseApp</span>
+                </div>
+                <button class="sidebar-close" onclick="closeSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="allexpense.html" class="nav-link">
+                    <i class="fas fa-list"></i>
+                    <span>All Expenses</span>
+                </a>
+                <a href="analytics.html" class="nav-link active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="backup.html" class="nav-link">
+                    <i class="fas fa-database"></i>
+                    <span>Backup & Restore</span>
+                </a>
+                
+                <div class="nav-divider"></div>
+                
+                <div class="nav-section-title">Settings</div>
+                <a href="admin.html" class="nav-link">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Admin Panel</span>
+                </a>
+                <button class="nav-link" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                    <span>Toggle Theme</span>
+                </button>
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="app-version">
+                    <i class="fas fa-code"></i>
+                    <span>Version 4.5.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">📊 Analytics Dashboard</h1>
+                    <p class="page-subtitle">Comprehensive insights into your spending patterns</p>
+                </div>
+                <div class="header-right">
+                    <div class="digital-clock">
+                        <div class="clock-time" id="clockTime">--:--:--</div>
+                        <div class="clock-date" id="clockDate">Loading...</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="budget-view-toolbar" id="analyticsBudgetViewToolbar">
+                <div class="budget-view-toggle" aria-label="Analytics Budget View Selector">
+                    <button type="button" class="budget-view-btn active" id="analyticsBudgetViewMonthlyBtn" data-view="monthly" aria-pressed="true">Monthly</button>
+                    <button type="button" class="budget-view-btn" id="analyticsBudgetViewCustomBtn" data-view="custom" aria-pressed="false">Custom</button>
+                </div>
+                <div class="budget-view-context" id="analyticsBudgetViewContext">Tracking: Monthly Budget</div>
+            </div>
+
+            <!-- Analytics Filters -->
+            <div class="analytics-filters">
+                <div class="filter-group">
+                    <div class="filter-label-row">
+                        <label for="analyticsPeriod"><i class="fas fa-calendar"></i> Time Period</label>
+                        <label class="favorite-period-toggle" for="analyticsFavoriteToggle" title="Mark selected period as favorite">
+                            <input type="checkbox" id="analyticsFavoriteToggle" onchange="toggleAnalyticsFavoriteToggle(this.checked)">
+                            <span>Fav</span>
+                        </label>
+                    </div>
+                    <select id="analyticsPeriod" onchange="handleAnalyticsPeriodChange()">
+                        <option value="all" selected>All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="lastMonth">Last Month</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                    <div class="custom-date-range" id="analyticsCustomDateRange" style="display: none;">
+                        <input type="date" id="analyticsStartDate" onchange="updateAnalytics()" aria-label="Start date">
+                        <span>to</span>
+                        <input type="date" id="analyticsEndDate" onchange="updateAnalytics()" aria-label="End date">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label for="analyticsCategory"><i class="fas fa-tags"></i> Category Filter</label>
+                    <select id="analyticsCategory" onchange="updateAnalytics()">
+                        <option value="">All Categories</option>
+                        <!-- Populated dynamically from CONFIG -->
+                    </select>
+
+                    <div class="analytics-favorites analytics-favorites-inline" id="analyticsFavorites" style="display: none;">
+                        <label class="analytics-favorites-title" for="analyticsFavoritesList">
+                            <i class="fas fa-star"></i>
+                            <span>Favorite Quick Select</span><div class="analytics-favorites-list" id="analyticsFavoritesList"></div>
+                        </label>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Stats Grid -->
+            <div class="analytics-stats">
+                <div class="analytics-stat-card">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="totalExpensesCount">0</h4>
+                        <p>Total Transactions</p>
+                    </div>
+                </div>
+                
+                <div class="analytics-stat-card">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="totalAmount">₹0</h4>
+                        <p>Total Spent</p>
+                    </div>
+                </div>
+                
+                <div class="analytics-stat-card">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="avgExpense">₹0</h4>
+                        <p>Average Expense</p>
+                    </div>
+                </div>
+                
+                <div class="analytics-stat-card">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="highestExpense">₹0</h4>
+                        <p>Highest Expense</p>
+                    </div>
+                </div>
+
+                <div class="analytics-stat-card" id="dailyAverageCard" title="No spending data available">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="avgDailyExpense">₹0</h4>
+                        <p>Daily Average</p>
+                        <small id="avgDailyMeta" class="stat-meta">0 days counted</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-container">
+                <!-- Category Distribution Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Category Distribution</h3>
+                        <button class="btn-icon" onclick="downloadChart('categoryDistributionChart')" title="Download Chart">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="categoryDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Spending Trend Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-line"></i> Spending Trend</h3>
+                        <button class="btn-icon" onclick="downloadChart('spendingTrendChart')" title="Download Chart">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="spendingTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Payment Methods Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-credit-card"></i> Payment Methods</h3>
+                        <button class="btn-icon" onclick="downloadChart('paymentMethodsChart')" title="Download Chart">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="paymentMethodsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Monthly Comparison Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar"></i> Category Comparison</h3>
+                        <button class="btn-icon" onclick="downloadChart('categoryComparisonChart')" title="Download Chart">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="categoryComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Categories Table -->
+            <div class="analytics-table-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-list-ol"></i> Top Spending Categories</h3>
+                </div>
+                <div class="card-body">
+                    <div class="analytics-table">
+                        <table id="topCategoriesTable">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Category</th>
+                                    <th>Expenses</th>
+                                    <th>Amount</th>
+                                    <th>Percentage</th>
+                                    <th>Average</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topCategoriesBody">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                        No data available
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insights Section -->
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-icon" style="background: #10b981;">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="insight-content">
+                        <h4>Smart Insights</h4>
+                        <p id="insightText">Loading insights...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+
+    <!-- Auto-restore backup data from server on first load -->
+    <script src="js/auto-restore.js"></script>
+
+    <script src="js/config.js"></script>
+    <script src="js/config-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/expense-tracker.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

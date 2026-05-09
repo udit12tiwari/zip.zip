@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Expense App - Modern Expense Tracker</title>
+    <meta name="description" content="Modern expense tracking with analytics and budget management">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js for inline charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="dashboard">
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <button class="sidebar-overlay" type="button" onclick="closeSidebar()" aria-label="Close sidebar overlay"></button>
+    
+    <!-- Main Layout Container -->
+    <div class="layout-container">
+        <!-- Sidebar Component -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-wallet"></i>
+                    <span>ExpenseApp</span>
+                </div>
+                <button class="sidebar-close" onclick="closeSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="allexpense.html" class="nav-link">
+                    <i class="fas fa-list"></i>
+                    <span>All Expenses</span>
+                </a>
+                <a href="analytics.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="backup.html" class="nav-link">
+                    <i class="fas fa-database"></i>
+                    <span>Backup & Restore</span>
+                </a>
+                
+                <div class="nav-divider"></div>
+                
+                <div class="nav-section-title">Settings</div>
+                <a href="admin.html" class="nav-link">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Admin Panel</span>
+                </a>
+                <button class="nav-link" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                    <span>Toggle Theme</span>
+                </button>
+                <a href="admin.html" class="nav-link">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Danger Zone (Admin)</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="app-version">
+                    <i class="fas fa-code"></i>
+                    <span>Version 4.5.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">💰 Financial Dashboard</h1>
+                    <p class="page-subtitle">Track expenses, manage budget, achieve financial goals</p>
+                </div>
+                <div class="header-right">
+                    <div class="digital-clock">
+                        <div class="clock-time" id="clockTime">--:--:--</div>
+                        <div class="clock-date" id="clockDate">Loading...</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="budget-view-toolbar" id="budgetViewToolbar">
+                <div class="budget-view-toggle" aria-label="Budget View Selector">
+                    <button type="button" class="budget-view-btn active" id="budgetViewMonthlyBtn" data-view="monthly" aria-pressed="true">Monthly</button>
+                    <button type="button" class="budget-view-btn" id="budgetViewCustomBtn" data-view="custom" aria-pressed="false">Custom</button>
+                </div>
+                <div class="budget-view-context" id="budgetViewContext">Tracking: Monthly Budget</div>
+            </div>
+
+            <!-- Quick Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Monthly Budget</p>
+                        <h3 class="stat-value" id="budgetAmount">₹50,000</h3>
+                        <button class="stat-action" onclick="editBudget()">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Spent</p>
+                        <h3 class="stat-value" id="totalSpent">₹0</h3>
+                        <p class="stat-note"><span id="expenseCount">0</span> expenses</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Remaining</p>
+                        <h3 class="stat-value" id="remainingBudget">₹50,000</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="budgetProgress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Avg Daily</p>
+                        <h3 class="stat-value" id="avgDaily">₹0</h3>
+                        <p class="stat-note">This month</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions Section -->
+            <div class="quick-actions-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    <p>Add common expenses with one click</p>
+                </div>
+                <div class="quick-actions-grid">
+                    <button onclick="quickAddExpense('To Office', 10, 'Transport', 'Auto', 'Cash')" class="quick-action-btn transport">
+                        <i class="fas fa-briefcase"></i>
+                        <span>To Office</span>
+                        <small>₹10</small>
+                    </button>
+                    <button onclick="quickAddExpense('To PG', 10, 'Transport', 'Auto', 'Cash')" class="quick-action-btn transport">
+                        <i class="fas fa-home"></i>
+                        <span>To PG</span>
+                        <small>₹10</small>
+                    </button>
+                    <button onclick="quickAddExpense('Lunch', 80, 'Food', 'Fast Food', 'UPI')" class="quick-action-btn food">
+                        <i class="fas fa-utensils"></i>
+                        <span>Lunch</span>
+                        <small>₹80</small>
+                    </button>
+                    <button onclick="quickAddExpense('Quick CashBack', -2, 'Cashback', '', 'UPI')" class="quick-action-btn cashback">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <span>Quick CashBack</span>
+                        <small>-₹2</small>
+                    </button>
+                    <button onclick="quickAddExpense('Snacks', 20, 'Food', 'Snacks', 'Cash')" class="quick-action-btn snacks">
+                        <i class="fas fa-cookie-bite"></i>
+                        <span>Snacks</span>
+                        <small>₹20</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Add Expense Form -->
+                <div class="dashboard-card add-expense-card">
+                    <div class="card-header-compact">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Add Expense</h3>
+                    </div>
+                    <div class="card-body-compact">
+                        <form id="expenseForm" class="expense-form-compact">
+                            <div class="form-row-compact">
+                                <input type="text" id="expenseName" required
+                                       placeholder="Expense name" class="form-input-compact">
+                                <input type="number" id="expenseAmount" required 
+                                       placeholder="Amount" step="0.01" min="0.01" class="form-input-compact">
+                                <select id="expensePayment" class="form-input-compact">
+                                    <option value="">Payment</option>
+                                    <!-- Populated dynamically from CONFIG -->
+                                </select>
+                            </div>
+                            
+                            <div class="form-row-compact">
+                                
+                                <select id="expenseCategory" required class="form-input-compact">
+                                    <option value="">Category</option>
+                                    <!-- Populated dynamically from CONFIG -->
+                                </select>
+                                
+                                <select id="expenseSubcategory" class="form-input-compact">
+                                    <option value="">Subcategory (Optional)</option>
+                                    <!-- Populated based on category -->
+                                </select>
+                                <input type="date" id="expenseDate" required class="form-input-compact">
+                            </div>
+                            
+                            <div class="form-row-compact">
+                                <textarea id="expenseNotes" rows="2" 
+                                          placeholder="Notes (optional)" class="form-input-compact form-textarea-compact"></textarea>
+                                <input type="time" id="expenseTime" required class="form-input-compact">
+                                <button type="submit" class="btn-submit-compact">
+                                    <i class="fas fa-plus"></i> Add Expense
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Expenses -->
+                <div class="dashboard-card expenses-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-receipt"></i> Recent Expenses</h2>
+                        <div class="card-actions">
+                            <select id="filterPeriod" class="filter-select" onchange="filterExpenses()">
+                                <option value="all">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month" selected>This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                            </select>
+                            <input type="text" id="searchExpense" placeholder="Search..." 
+                                   class="search-input" oninput="searchExpenses()">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="expensesList" class="expenses-list">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>No expenses yet</p>
+                                <small>Add your first expense to get started</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Budget Modal -->
+    <div class="modal" id="budgetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-wallet"></i> Edit Monthly Budget</h3>
+                <button class="modal-close" onclick="closeBudgetModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label id="budgetPreviousLabel" for="budgetInputPrevious">
+                        <i class="fas fa-rupee-sign"></i> Previous Month Budget
+                    </label>
+                    <input type="number" id="budgetInputPrevious" placeholder="Enter previous month budget" 
+                           step="100" min="0">
+                </div>
+                <div class="form-group">
+                    <label id="budgetCurrentLabel" for="budgetInputCurrent">
+                        <i class="fas fa-rupee-sign"></i> Current Month Budget
+                    </label>
+                    <input type="number" id="budgetInputCurrent" placeholder="Enter current month budget" 
+                           step="100" min="0">
+                </div>
+                <div class="form-group">
+                    <label id="budgetNextLabel" for="budgetInputNext">
+                        <i class="fas fa-rupee-sign"></i> Next Month Budget
+                    </label>
+                    <input type="number" id="budgetInputNext" placeholder="Enter next month budget" 
+                           step="100" min="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeBudgetModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveBudget()">
+                    <i class="fas fa-save"></i> Save Budget
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div class="modal" id="editExpenseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Expense</h3>
+                <button class="modal-close" onclick="closeEditModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editExpenseForm" class="expense-form">
+                    <input type="hidden" id="editExpenseId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editExpenseAmount">Amount*</label>
+                            <input type="number" id="editExpenseAmount" required step="0.01" min="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="editExpenseDate">Date*</label>
+                            <input type="date" id="editExpenseDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editExpenseTime">Time* (24hr)</label>
+                            <input type="time" id="editExpenseTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editExpenseName">Name*</label>
+                            <input type="text" id="editExpenseName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editExpenseCategory">Category*</label>
+                            <select id="editExpenseCategory" required>
+                                <option value="">Select Category</option>
+                                <!-- Populated dynamically from CONFIG -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editExpenseSubcategory">Subcategory</label>
+                            <select id="editExpenseSubcategory">
+                                <option value="">Select Subcategory (Optional)</option>
+                                <!-- Populated based on category -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editExpensePayment">Payment Method</label>
+                            <select id="editExpensePayment">
+                                <option value="">Select Payment</option>
+                                <!-- Populated dynamically from CONFIG -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editExpenseNotes">Notes</label>
+                        <textarea id="editExpenseNotes" rows="2"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="updateExpense()">
+                    <i class="fas fa-save"></i> Update
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+
+    <!-- Auto-restore backup data from server on first load -->
+    <script src="js/auto-restore.js"></script>
+
+    <script src="js/config.js"></script>
+    <script src="js/config-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/expense-tracker.js"></script>
+    <script src="js/expense-operations.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

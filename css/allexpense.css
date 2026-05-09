@@ -1,0 +1,1400 @@
+/**
+ * All Expenses Page Styles - ExpenseApp
+ * Comprehensive styling for expense listing, filtering, and export features
+ * Enhanced with modern gradients, animations, and smooth transitions
+ */
+
+/* =========================
+   Budget View Toggle
+   ========================= */
+.budget-view-toolbar {
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.budget-view-toggle {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: var(--shadow-sm);
+}
+
+.budget-view-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.budget-view-btn:hover {
+    color: var(--text-primary);
+}
+
+.budget-view-btn.active {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.budget-view-context {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* =========================
+   Stats Grid - Enhanced
+   ========================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    perspective: 1000px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(102, 126, 234, 0.2);
+    border-color: var(--primary-color);
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.stat-card:hover .stat-label,
+.stat-card:hover .stat-value {
+    color: var(--text-primary) !important;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.stat-content {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* =========================
+   Side by Side Container
+   ========================= */
+.content-flex-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.content-flex-container .expenses-card {
+    width: 100%;
+    min-width: 0;
+}
+
+.content-flex-container .filters-card {
+    width: 100%;
+    max-width: 100%;
+    flex-shrink: 0;
+    margin-bottom: 0;
+    transition: all 0.3s ease;
+    position: relative;
+    top: 0;
+}
+
+.header-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Responsive adjustments */
+
+/* =========================
+   Horizontal Filter Bar
+   ========================= */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.filter-pill {
+    position: relative;
+}
+
+.pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.875rem;
+    border: 2px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+    transform: translateY(-1px);
+}
+
+.pill-btn:hover i {
+    color: white;
+}
+
+.pill-btn i:first-child {
+    color: var(--primary-color);
+    font-size: 0.8125rem;
+}
+
+.pill-btn:hover i:first-child {
+    color: white;
+}
+
+.pill-arrow {
+    font-size: 0.625rem;
+    transition: transform 0.25s ease;
+    color: var(--text-muted) !important;
+}
+
+.pill-btn:hover .pill-arrow {
+    color: white !important;
+}
+
+.filter-pill.open .pill-btn {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.filter-pill.open .pill-btn i {
+    color: white;
+}
+
+.filter-pill.open .pill-arrow {
+    transform: rotate(180deg);
+    color: white !important;
+}
+
+/* Pill has active filter indicator */
+.filter-pill.has-active .pill-btn {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.filter-pill.has-active .pill-btn i {
+    color: white;
+}
+
+/* Dropdown panel */
+.pill-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 280px;
+    max-width: 420px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+    padding: 1rem;
+    z-index: 100;
+    opacity: 1;
+}
+
+.filter-pill.open .pill-dropdown {
+    display: block;
+}
+
+/* Dropdown for "More" aligns right */
+.pill-dropdown-more {
+    right: 0;
+    left: auto;
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 200px;
+}
+
+.filter-pill-more.open .pill-dropdown-more {
+    display: flex;
+}
+
+.pill-btn-more {
+    background: var(--bg-secondary);
+    border-style: dashed;
+}
+
+/* Dropdown search box full width */
+.pill-dropdown .search-box {
+    width: 100%;
+}
+
+.pill-dropdown .sort-select {
+    width: 100%;
+    min-width: unset;
+}
+
+.pill-dropdown .amount-range-inputs {
+    width: 100%;
+}
+
+/* Filter bar responsive: on small screens, show "More" */
+@media (max-width: 768px) {
+    .filter-bar {
+        gap: 0.375rem;
+    }
+
+    .pill-btn {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.75rem;
+    }
+
+    .pill-dropdown {
+        min-width: 240px;
+        left: 0;
+        right: auto;
+    }
+
+    /* Utility class to right-align dropdowns that would overflow right side */
+    .filter-pill .pill-dropdown.pill-dropdown-right {
+        left: auto;
+        right: 0;
+    }
+}
+
+/* =========================
+   Filters Card - Enhanced
+   ========================= */
+.filters-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: visible;
+    animation: fadeInUp 0.6s ease-out 0.4s backwards;
+}
+
+.filters-card::before {
+    display: none;
+}
+
+.filters-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.filters-card .card-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.filters-card .card-header h2 i {
+    color: var(--primary-color);
+}
+
+.filters-card .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* =========================
+   Filter Buttons
+   ========================= */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+.filter-btn {
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex: 1 1 calc(33.333% - 0.5rem);
+    min-width: 95px;
+    text-align: center;
+}
+
+.filter-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.filter-btn:hover i {
+    color: white !important;
+}
+
+.filter-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 14px rgba(102, 126, 234, 0.4);
+    font-weight: 600;
+}
+
+.filter-btn i {
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+/* =========================
+   Filter Chips - Enhanced
+   ========================= */
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+.chip-btn {
+    padding: 0.625rem 1rem;
+    border: 2px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.chip-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(102, 126, 234, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.chip-btn:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+.chip-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white !important;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+}
+
+.chip-btn:hover i {
+    color: white !important;
+}
+
+.chip-btn.active {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    font-weight: 600;
+    transform: scale(1.05);
+}
+
+.chip-btn i {
+    font-size: 0.875rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.chip-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   Date and Amount Inputs
+   ========================= */
+.date-range-inputs,
+.amount-range-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.date-input,
+.amount-input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.date-input:focus,
+.amount-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.date-separator,
+.amount-separator {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* =========================
+   Search Box
+   ========================= */
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 2.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.search-clear {
+    position: absolute;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.search-clear:hover {
+    color: var(--danger-color);
+}
+
+/* =========================
+   Sort Select
+   ========================= */
+.sort-select {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 200px;
+}
+
+.sort-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* =========================
+   Expenses Card - Enhanced
+   ========================= */
+.expenses-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out 0.3s backwards;
+}
+
+.expenses-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+.expenses-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.expenses-card .card-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.expenses-card .card-header h2 i {
+    color: var(--primary-color);
+}
+
+.view-toggle {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--bg-secondary);
+    padding: 0.375rem;
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.view-btn {
+    padding: 0.625rem 0.875rem;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.view-btn:hover {
+    color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.view-btn.active {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    transform: scale(1.05);
+}
+
+/* =========================
+   Expenses List Views
+   ========================= */
+.expenses-list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.expense-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-color);
+    transition: all 0.2s ease;
+    animation: fadeIn 0.4s ease-out backwards;
+}
+
+.expense-item:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--primary-color);
+}
+
+.expense-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    border: 3px solid;
+    background: var(--bg-primary);
+    flex-shrink: 0;
+}
+
+.expense-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.expense-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    gap: 1rem;
+}
+
+.expense-description {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.expense-amount {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.125rem;
+    white-space: nowrap;
+}
+
+.expense-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+.expense-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.expense-meta i {
+    color: var(--primary-color);
+}
+
+.expense-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.expense-action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--bg-primary);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.expense-action-btn:hover {
+    transform: scale(1.1);
+}
+
+.expense-action-btn.edit:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.expense-action-btn.delete:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* =========================
+   Table View - Enhanced
+   ========================= */
+.expenses-table-view {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.expenses-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.expenses-table thead {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.expenses-table th {
+    padding: 1.25rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: white;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+.expenses-table th:first-child {
+    border-radius: var(--radius-lg) 0 0 0;
+    padding-left: 1.5rem;
+}
+
+.expenses-table th:last-child {
+    border-radius: 0 var(--radius-lg) 0 0;
+    padding-right: 1.5rem;
+}
+
+.expenses-table td {
+    padding: 1.25rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    transition: all 0.3s ease;
+}
+
+.expenses-table td:first-child {
+    padding-left: 1.5rem;
+}
+
+.expenses-table td:last-child {
+    padding-right: 1.5rem;
+}
+
+.expenses-table tbody tr {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.expenses-table tbody tr::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transition: height 0.3s ease;
+}
+
+.expenses-table tbody tr:hover {
+    background: var(--bg-secondary);
+    transform: scale(1.01);
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.15);
+    z-index: 1;
+}
+
+.expenses-table tbody tr:hover::after {
+    height: 3px;
+}
+
+.expenses-table tbody tr:hover td {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.expenses-table tbody tr:last-child td:first-child {
+    border-radius: 0 0 0 var(--radius-lg);
+}
+
+.expenses-table tbody tr:last-child td:last-child {
+    border-radius: 0 0 var(--radius-lg) 0;
+}
+
+/* Table cell enhancements */
+.expenses-table .amount-cell {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--primary-color);
+}
+
+.expenses-table .category-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.expenses-table .payment-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+}
+
+.expenses-table .action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.expenses-table .action-buttons button {
+    padding: 0.5rem;
+    border: none;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+}
+
+.expenses-table .action-buttons button:hover {
+    transform: scale(1.1);
+}
+
+.expenses-table .action-buttons button.edit-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.expenses-table .action-buttons button.delete-btn:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* =========================
+   Grid View
+   ========================= */
+.expenses-grid-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.expense-card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    border: 2px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.expense-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+}
+
+/* =========================
+   Export Modal
+   ========================= */
+.modal-large {
+    max-width: 900px;
+    width: 90%;
+}
+
+.export-options {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.export-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.field-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.checkbox-label:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-hover);
+    color: white;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"]:checked + * {
+    color: var(--primary-color);
+}
+
+.format-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.format-btn {
+    flex: 1;
+    padding: 1rem;
+    border: 2px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.format-btn i {
+    font-size: 1.5rem;
+}
+
+.format-btn:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.format-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.export-preview {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    max-height: 300px;
+    overflow: auto;
+}
+
+.export-preview pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.export-preview code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8125rem;
+    color: var(--text-primary);
+}
+
+/* =========================
+   Header Actions
+   ========================= */
+.header-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* =========================
+   Responsive Design
+   ========================= */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .stat-value {
+        font-size: 1.2rem;
+    }
+
+    .filter-buttons {
+        justify-content: flex-start;
+        gap: 0.5rem;
+    }
+
+    .filter-btn {
+        flex: 0 1 auto;
+        min-width: 100px;
+        justify-content: center;
+        padding: 0.625rem 1rem;
+        font-size: 0.8125rem;
+    }
+
+    .chip-btn {
+        min-width: 85px;
+        padding: 0.5rem 0.875rem;
+        font-size: 0.8125rem;
+    }
+
+    .header-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .header-actions .btn {
+        width: 100%;
+    }
+
+    .expense-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .expense-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .expense-actions {
+        justify-content: center;
+    }
+
+    .expenses-grid-view {
+        grid-template-columns: 1fr;
+    }
+
+    .format-buttons {
+        flex-direction: column;
+    }
+
+    .field-checkboxes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-card {
+        padding: 1rem;
+    }
+
+    .expense-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* =========================
+   Global Hover Protection for All Expenses Page
+   Prevents text from becoming invisible on hover
+   ========================= */
+.expense-item:hover *,
+.stat-card:hover *,
+.expenses-card:hover * {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* =========================
+   Page Load Animations
+   ========================= */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+.expense-item:nth-child(n) { animation-delay: calc(0.05s * var(--item-index, 1)); }
+
+/* =========================
+   Enhanced Button Styles
+   ========================= */
+.btn {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    border: 2px solid var(--border-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+/* =========================
+   Scrollbar Styling
+   ========================= */
+.expenses-table-view::-webkit-scrollbar,
+.filters-body::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.expenses-table-view::-webkit-scrollbar-track,
+.filters-body::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+.expenses-table-view::-webkit-scrollbar-thumb,
+.filters-body::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+    border-radius: 10px;
+}
+
+.expenses-table-view::-webkit-scrollbar-thumb:hover,
+.filters-body::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--primary-dark), var(--primary-color));
+}
+
+/* =========================
+   Enhanced Empty State
+   ========================= */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.empty-state i {
+    font-size: 5rem;
+    color: var(--text-muted);
+    opacity: 0.2;
+    margin-bottom: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.empty-state p {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.empty-state small {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+}

@@ -1,0 +1,597 @@
+/**
+ * Dashboard Specific Styles - ExpenseApp
+ * Grid layouts and dashboard-specific components
+ */
+
+/* ============================================
+   Dashboard Grid Layout
+   ============================================ */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.add-expense-card {
+    grid-column: span 12;
+    grid-row: 1;
+}
+
+.expenses-card {
+    grid-column: span 12;
+    grid-row: 2;
+}
+
+/* ============================================
+   Add Expense Form Styles - Compact
+   ============================================ */
+.card-header-compact {
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-header-compact i {
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+.card-header-compact h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.card-body-compact {
+    padding: 1rem;
+}
+
+.expense-form-compact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.form-row-compact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.form-input-compact {
+    padding: 0.65rem 0.85rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    transition: all var(--transition-fast);
+    font-family: inherit;
+}
+
+.form-input-compact:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-input-compact::placeholder {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.form-textarea-compact {
+    resize: vertical;
+    min-height: 60px;
+    grid-column: span 2;
+}
+
+.btn-submit-compact {
+    padding: 0.65rem 1.25rem;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-submit-compact:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-submit-compact:active {
+    transform: translateY(0);
+}
+
+.expense-form {
+    max-width: 100%;
+}
+
+/* ============================================
+   Budget View Toggle
+   ============================================ */
+.budget-view-toolbar {
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.budget-view-toggle {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: var(--shadow-sm);
+}
+
+.budget-view-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.budget-view-btn:hover {
+    color: var(--text-primary);
+}
+
+.budget-view-btn.active {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.budget-view-context {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* ============================================
+   Charts Section
+   ============================================ */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.chart-container {
+    position: relative;
+    height: 250px;
+}
+
+.chart-container canvas {
+    max-height: 100%;
+}
+
+/* ============================================
+   Expenses List
+   ============================================ */
+.expenses-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.expense-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--background);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    border: 1px solid var(--border);
+    transition: all var(--transition-fast);
+    animation: fadeInUp 0.3s ease;
+}
+
+.expense-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(4px);
+}
+
+.expense-item:hover .expense-name,
+.expense-item:hover .expense-amount,
+.expense-item:hover .expense-meta {
+    color: var(--text-primary) !important;
+}
+
+.expense-item:hover .expense-meta span {
+    color: var(--text-secondary) !important;
+}
+
+.expense-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 2px solid var(--border);
+}
+
+.expense-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.expense-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xs);
+    gap: var(--spacing-md);
+}
+
+.expense-description {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+}
+
+.expense-amount {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
+.expense-meta {
+    display: flex;
+    gap: var(--spacing-lg);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+}
+
+.expense-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.expense-meta i {
+    color: var(--text-muted);
+}
+
+.expense-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-shrink: 0;
+}
+
+.expense-action-btn {
+    padding: var(--spacing-sm);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.expense-action-btn:hover {
+    background: var(--background);
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color);
+}
+
+.expense-action-btn.edit:hover {
+    background: var(--info-color);
+    color: white;
+    border-color: var(--info-color);
+}
+
+.expense-action-btn.delete:hover {
+    background: var(--danger-color);
+    color: white;
+    border-color: var(--danger-color);
+}
+
+.category-item {
+    padding: var(--spacing-md);
+    background: var(--background);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary-color);
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.category-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.category-amount {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.category-percentage {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.category-progress {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.category-progress-fill {
+    height: 100%;
+    background: var(--primary-gradient);
+    transition: width var(--transition-slow);
+}
+
+/* Category Colors */
+.category-item[data-category="Food"] { border-left-color: #ef4444; }
+.category-item[data-category="Transport"] { border-left-color: #3b82f6; }
+.category-item[data-category="Shopping"] { border-left-color: #8b5cf6; }
+.category-item[data-category="Bills"] { border-left-color: #f59e0b; }
+.category-item[data-category="Entertainment"] { border-left-color: #ec4899; }
+.category-item[data-category="Healthcare"] { border-left-color: #10b981; }
+.category-item[data-category="Education"] { border-left-color: #06b6d4; }
+.category-item[data-category="Personal"] { border-left-color: #6366f1; }
+.category-item[data-category="Travel"] { border-left-color: #14b8a6; }
+.category-item[data-category="Investment"] { border-left-color: #84cc16; }
+.category-item[data-category="Other"] { border-left-color: #64748b; }
+
+/* ============================================
+   Responsive Dashboard
+   ============================================ */
+@media (max-width: 1200px) {
+    .add-expense-card {
+        grid-column: span 12;
+        grid-row: auto;
+    }
+    
+    .expenses-card {
+        grid-column: span 12;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        gap: var(--spacing-md);
+    }
+    
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-container {
+        height: 200px;
+    }
+    
+    .expense-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .expense-header {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+    
+    .expense-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .expense-meta {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+}
+
+/* ============================================
+   Special Animations
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card {
+    animation: fadeInUp 0.3s ease;
+}
+
+/* Stagger animation for multiple items */
+.expense-item:nth-child(1) { animation-delay: 0.05s; }
+.expense-item:nth-child(2) { animation-delay: 0.1s; }
+.expense-item:nth-child(3) { animation-delay: 0.15s; }
+.expense-item:nth-child(4) { animation-delay: 0.2s; }
+.expense-item:nth-child(5) { animation-delay: 0.25s; }
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.15s; }
+.stat-card:nth-child(3) { animation-delay: 0.2s; }
+.stat-card:nth-child(4) { animation-delay: 0.25s; }
+
+/* ============================================
+   Compact Styles Override
+   ============================================ */
+.dashboard-card {
+    animation: fadeInUp 0.3s ease;
+    padding: 0 !important;
+}
+
+.card-header {
+    padding: 0.85rem 1rem !important;
+    margin-bottom: 0 !important;
+}
+
+.card-header h2 {
+    font-size: 1rem !important;
+    margin: 0 !important;
+}
+
+.card-body {
+    padding: 1rem !important;
+}
+
+.filter-select,
+.search-input {
+    padding: 0.4rem 0.75rem !important;
+    font-size: 0.75rem !important;
+}
+
+/* ============================================
+   Time Picker Advanced Styling
+   ============================================ */
+#expenseTime,
+#editExpenseTime {
+    position: relative;
+    background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+    border: 2px solid var(--border);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#expenseTime:hover,
+#editExpenseTime:hover {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+#expenseTime:focus,
+#editExpenseTime:focus {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), 
+                0 4px 12px rgba(102, 126, 234, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Time picker icon styling */
+#expenseTime::-webkit-calendar-picker-indicator,
+#editExpenseTime::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 4px;
+    transition: all 0.2s ease;
+    filter: brightness(0.8) sepia(0.3) hue-rotate(210deg);
+}
+
+#expenseTime::-webkit-calendar-picker-indicator:hover,
+#editExpenseTime::-webkit-calendar-picker-indicator:hover {
+    background: rgba(102, 126, 234, 0.15);
+    filter: brightness(0.6) sepia(0.5) hue-rotate(210deg);
+    transform: scale(1.1);
+}
+
+/* Smooth animation for time picker dropdown */
+@keyframes timePickerSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#expenseTime:focus::-webkit-calendar-picker-indicator,
+#editExpenseTime:focus::-webkit-calendar-picker-indicator {
+    animation: timePickerSlideIn 0.3s ease-out;
+}
+
+/* Enhanced placeholder for time inputs */
+#expenseTime::placeholder,
+#editExpenseTime::placeholder {
+    color: var(--text-tertiary);
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+/* Time input value styling */
+#expenseTime::-webkit-datetime-edit,
+#editExpenseTime::-webkit-datetime-edit {
+    padding: 0;
+}
+
+#expenseTime::-webkit-datetime-edit-fields-wrapper,
+#editExpenseTime::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+}
+
+#expenseTime::-webkit-datetime-edit-hour-field,
+#expenseTime::-webkit-datetime-edit-minute-field,
+#expenseTime::-webkit-datetime-edit-ampm-field,
+#editExpenseTime::-webkit-datetime-edit-hour-field,
+#editExpenseTime::-webkit-datetime-edit-minute-field,
+#editExpenseTime::-webkit-datetime-edit-ampm-field {
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+#expenseTime::-webkit-datetime-edit-hour-field:focus,
+#expenseTime::-webkit-datetime-edit-minute-field:focus,
+#expenseTime::-webkit-datetime-edit-ampm-field:focus,
+#editExpenseTime::-webkit-datetime-edit-hour-field:focus,
+#editExpenseTime::-webkit-datetime-edit-minute-field:focus,
+#editExpenseTime::-webkit-datetime-edit-ampm-field:focus {
+    background: linear-gradient(135deg, #4338ca 0%, #5b21b6 100%);
+    color: white;
+    outline: none;
+}

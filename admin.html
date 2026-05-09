@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ Admin Panel - ExpenseApp</title>
+    <meta name="description" content="Admin panel for managing ExpenseApp configuration">
+    <meta name="theme-color" content="#667eea">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="admin" class="admin-page">
+    <!-- Passcode Lock Screen -->
+    <div class="passcode-lock-screen" id="passcodeLock">
+        <div class="passcode-lock-content">
+            <div class="passcode-lock-header">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Admin Panel</h1>
+                <p>Enter 4-digit passcode to access</p>
+            </div>
+            
+            <div class="passcode-input-wrapper">
+                <input type="password" class="passcode-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="off" autofocus>
+                <input type="password" class="passcode-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="off">
+                <input type="password" class="passcode-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="off">
+                <input type="password" class="passcode-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="off">
+            </div>
+            
+            <div class="passcode-status" id="passcodeStatus"></div>
+            
+            <div class="passcode-actions">
+                <a href="index.html" class="passcode-btn passcode-btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to App
+                </a>
+                <button class="passcode-btn passcode-btn-primary" onclick="adminManager.changePasscode()">
+                    <i class="fas fa-key"></i> Change Passcode
+                </button>
+            </div>
+            
+            <p style="text-align: center; margin-top: 20px; color: #9ca3af; font-size: 13px;">
+                Default passcode: <strong>1234</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Admin Panel Content -->
+    <div class="admin-panel-page" id="adminContent" style="display: none;">
+        <!-- Top Navigation Bar -->
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <button class="hamburger-menu" id="adminMenuToggle" onclick="adminManager.toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+            <div class="admin-header-right">
+                <button class="btn-icon" onclick="adminManager.logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+                <a href="index.html" class="btn-primary">
+                    <i class="fas fa-home"></i> Back to Dashboard
+                </a>
+            </div>
+        </header>
+
+        <!-- Horizontal Tab Navigation -->
+        <nav class="admin-tabs-navbar">
+            <div class="admin-tabs-container">
+                <!-- Priority Tier 1: Featured Tabs -->
+                <button class="admin-tab-btn active" data-tab="custom-budgets" onclick="adminManager.switchTab('custom-budgets')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Custom Budgets</span>
+                </button>
+                <button class="admin-tab-btn" data-tab="categories" onclick="adminManager.switchTab('categories')">
+                    <i class="fas fa-tags"></i>
+                    <span>Categories</span>
+                </button>
+                <button class="admin-tab-btn" data-tab="app-settings" onclick="adminManager.switchTab('app-settings')">
+                    <i class="fas fa-sliders-h"></i>
+                    <span>App Settings</span>
+                </button>
+
+                <!-- More Options Dropdown -->
+                <div class="admin-tabs-dropdown">
+                    <button type="button" id="adminMoreButton" class="admin-tab-btn" aria-label="Open more admin sections" aria-haspopup="true" aria-expanded="false" onclick="adminManager.toggleMoreMenu()">
+                        <i class="fas fa-ellipsis-h"></i>
+                        <span>More</span>
+                    </button>
+                    <div class="dropdown-menu" id="adminMoreMenu">
+                        <button class="dropdown-item" data-tab="overview" onclick="adminManager.switchTab('overview'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-chart-bar"></i> Overview
+                        </button>
+                        <button class="dropdown-item" data-tab="subcategories" onclick="adminManager.switchTab('subcategories'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-sitemap"></i> Subcategories
+                        </button>
+                        <button class="dropdown-item" data-tab="payments" onclick="adminManager.switchTab('payments'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-credit-card"></i> Payment Methods
+                        </button>
+                        <hr class="dropdown-divider">
+                        <button class="dropdown-item" data-tab="theme" onclick="adminManager.switchTab('theme'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-palette"></i> Theme Colors
+                        </button>
+                        <button class="dropdown-item" data-tab="ui-elements" onclick="adminManager.switchTab('ui-elements'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-paint-brush"></i> UI Elements
+                        </button>
+                        <button class="dropdown-item" data-tab="typography" onclick="adminManager.switchTab('typography'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-font"></i> Typography
+                        </button>
+                        <button class="dropdown-item" data-tab="features" onclick="adminManager.switchTab('features'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-toggle-on"></i> Feature Toggles
+                        </button>
+                        <button class="dropdown-item" data-tab="text-labels" onclick="adminManager.switchTab('text-labels'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-language"></i> Text & Labels
+                        </button>
+                        <hr class="dropdown-divider">
+                        <button class="dropdown-item" data-tab="file-manager" onclick="adminManager.switchTab('file-manager'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-folder-open"></i> File Manager
+                        </button>
+                        <button class="dropdown-item" data-tab="settings" onclick="adminManager.switchTab('settings'); adminManager.toggleMoreMenu();">
+                            <i class="fas fa-cog"></i> Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+                <!-- Overview Tab -->
+                <div class="admin-tab" id="tab-overview">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-chart-bar"></i> Admin Overview</h2>
+                        <p>Manage ExpenseApp configuration and view system information</p>
+                    </div>
+
+                    <div class="admin-stats-grid">
+                        <div class="admin-stat-card">
+                            <div class="stat-icon" style="background: #667eea;">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalCategories">0</h3>
+                                <p>Total Categories</p>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="stat-icon" style="background: #764ba2;">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalSubcategories">0</h3>
+                                <p>Total Subcategories</p>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="stat-icon" style="background: #10b981;">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalPayments">0</h3>
+                                <p>Payment Methods</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <h3><i class="fas fa-info-circle"></i> Quick Start Guide</h3>
+                            <ul>
+                                <li><strong>Categories:</strong> Add, edit, or remove expense categories</li>
+                                <li><strong>Subcategories:</strong> Manage subcategories for better organization</li>
+                                <li><strong>Payment Methods:</strong> Configure available payment options</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card">
+                            <h3><i class="fas fa-download"></i> Settings Export/Import</h3>
+                            <p>Export your admin settings (categories, payment methods, appearance) as JSON and import them to apply in other instances or restore later.</p>
+                            <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+                                <button class="btn-primary" onclick="adminManager.exportAllSettings()" style="flex: 1;">
+                                    <i class="fas fa-file-export"></i> Export Settings
+                                </button>
+                                <button class="btn-secondary" onclick="document.getElementById('importSettingsInput').click()" style="flex: 1;">
+                                    <i class="fas fa-file-import"></i> Import Settings
+                                </button>
+                                <input type="file" id="importSettingsInput" accept=".json" style="display: none;" onchange="adminManager.importAllSettings(this)">
+                            </div>
+                            <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem;">
+                                <button class="btn-secondary" onclick="adminManager.verifyPersistence()" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-check-circle"></i> Verify Persistence
+                                </button>
+                                <button class="btn-secondary" onclick="adminManager.testRefreshPersistence()" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-sync"></i> Test Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories Tab -->
+                <div class="admin-tab" id="tab-categories">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-tags"></i> Manage Categories</h2>
+                        <button class="btn-primary" onclick="adminManager.showAddCategoryModal()">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table class="data-table" id="categoriesTable">
+                            <thead>
+                                <tr>
+                                    <th>Icon</th>
+                                    <th>Name</th>
+                                    <th>Label</th>
+                                    <th>Color</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Subcategories Tab -->
+                <div class="admin-tab" id="tab-subcategories">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-sitemap"></i> Manage Subcategories</h2>
+                        <button class="btn-primary" onclick="adminManager.showAddSubcategoryModal()">
+                            <i class="fas fa-plus"></i> Add Subcategory
+                        </button>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table class="data-table" id="subcategoriesTable">
+                            <thead>
+                                <tr>
+                                    <th>Parent Category</th>
+                                    <th>Subcategories</th>
+                                    <th>Count</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subcategoriesTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Payment Methods Tab -->
+                <div class="admin-tab" id="tab-payments">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-credit-card"></i> Manage Payment Methods</h2>
+                        <button class="btn-primary" onclick="adminManager.showAddPaymentModal()">
+                            <i class="fas fa-plus"></i> Add Payment Method
+                        </button>
+                    </div>
+
+                    <div class="data-table-container">
+                        <table class="data-table" id="paymentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Icon</th>
+                                    <th>Name</th>
+                                    <th>Label</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Theme Colors Tab -->
+                <div class="admin-tab" id="tab-theme">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-palette"></i> Theme Colors</h2>
+                        <p>Customize the entire color scheme of the application</p>
+                    </div>
+
+                    <div class="theme-customizer">
+                        <div class="theme-section">
+                            <h3>Primary Colors</h3>
+                            <div class="color-grid">
+                                <div class="color-item">
+                                    <label for="colorPrimary">Primary</label>
+                                    <input type="color" id="colorPrimary" onchange="adminManager.updateThemeColor('primary', this.value)">
+                                    <input type="text" id="colorPrimaryText" placeholder="#667eea">
+                                </div>
+                                <div class="color-item">
+                                    <label for="colorSecondary">Secondary</label>
+                                    <input type="color" id="colorSecondary" onchange="adminManager.updateThemeColor('secondary', this.value)">
+                                    <input type="text" id="colorSecondaryText" placeholder="#764ba2">
+                                </div>
+                                <div class="color-item">
+                                    <label for="colorSuccess">Success</label>
+                                    <input type="color" id="colorSuccess" onchange="adminManager.updateThemeColor('success', this.value)">
+                                    <input type="text" id="colorSuccessText" placeholder="#10b981">
+                                </div>
+                                <div class="color-item">
+                                    <label for="colorWarning">Warning</label>
+                                    <input type="color" id="colorWarning" onchange="adminManager.updateThemeColor('warning', this.value)">
+                                    <input type="text" id="colorWarningText" placeholder="#f59e0b">
+                                </div>
+                                <div class="color-item">
+                                    <label for="colorDanger">Danger</label>
+                                    <input type="color" id="colorDanger" onchange="adminManager.updateThemeColor('danger', this.value)">
+                                    <input type="text" id="colorDangerText" placeholder="#ef4444">
+                                </div>
+                                <div class="color-item">
+                                    <label for="colorInfo">Info</label>
+                                    <input type="color" id="colorInfo" onchange="adminManager.updateThemeColor('info', this.value)">
+                                    <input type="text" id="colorInfoText" placeholder="#3b82f6">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="theme-section">
+                            <h3>Background Colors</h3>
+                            <div class="color-grid">
+                                <div class="color-item">
+                                    <label for="colorBackground">Background</label>
+                                    <input type="color" id="colorBackground" onchange="adminManager.updateThemeColor('background', this.value)">
+                                    <input type="text" id="colorBackgroundText" placeholder="#f8fafc">
+                                </div>
+                                <div class="color-item">
+                                    <label for="colorSurface">Surface</label>
+                                    <input type="color" id="colorSurface" onchange="adminManager.updateThemeColor('surface', this.value)">
+                                    <input type="text" id="colorSurfaceText" placeholder="#ffffff">
+                                </div>
+                                <div class="color-item">
+                                    <label for="colorBorder">Border</label>
+                                    <input type="color" id="colorBorder" onchange="adminManager.updateThemeColor('border', this.value)">
+                                    <input type="text" id="colorBorderText" placeholder="#e2e8f0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="theme-section">
+                            <h3>Text Colors</h3>
+                            <div class="color-grid">
+                                <div class="color-item">
+                                    <label for="colorTextPrimary">Text Primary</label>
+                                    <input type="color" id="colorTextPrimary" onchange="adminManager.updateThemeColor('text-primary', this.value)">
+                                    <input type="text" id="colorTextPrimaryText" placeholder="#1e293b">
+                                </div>
+                                <div class="color-item">
+                                    <label for="colorTextSecondary">Text Secondary</label>
+                                    <input type="color" id="colorTextSecondary" onchange="adminManager.updateThemeColor('text-secondary', this.value)">
+                                    <input type="text" id="colorTextSecondaryText" placeholder="#64748b">
+                                </div>
+                                <div class="color-item">
+                                    <label for="colorTextMuted">Text Muted</label>
+                                    <input type="color" id="colorTextMuted" onchange="adminManager.updateThemeColor('text-muted', this.value)">
+                                    <input type="text" id="colorTextMutedText" placeholder="#94a3b8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="theme-actions">
+                            <button class="btn-primary" onclick="adminManager.saveTheme()">
+                                <i class="fas fa-save"></i> Save Theme
+                            </button>
+                            <button class="btn-secondary" onclick="adminManager.resetTheme()">
+                                <i class="fas fa-undo"></i> Reset to Default
+                            </button>
+                            <button class="btn-secondary" onclick="adminManager.previewTheme()">
+                                <i class="fas fa-eye"></i> Live Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UI Elements Tab -->
+                <div class="admin-tab" id="tab-ui-elements">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-paint-brush"></i> UI Elements</h2>
+                        <p>Customize buttons, cards, forms, and other UI components</p>
+                    </div>
+
+                    <div class="ui-customizer">
+                        <div class="ui-section">
+                            <h3><i class="fas fa-square"></i> Buttons</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="buttonRadius">Border Radius</label>
+                                    <select id="buttonRadius" onchange="adminManager.updateUIElement('button-radius', this.value)">
+                                        <option value="4px">Small (4px)</option>
+                                        <option value="8px" selected>Medium (8px)</option>
+                                        <option value="12px">Large (12px)</option>
+                                        <option value="24px">Extra Large (24px)</option>
+                                        <option value="50px">Pill (50px)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="buttonSize">Button Size</label>
+                                    <select id="buttonSize" onchange="adminManager.updateUIElement('button-size', this.value)">
+                                        <option value="small">Small</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="large">Large</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="buttonShadow">Shadow</label>
+                                    <select id="buttonShadow" onchange="adminManager.updateUIElement('button-shadow', this.value)">
+                                        <option value="none">None</option>
+                                        <option value="sm" selected>Small</option>
+                                        <option value="md">Medium</option>
+                                        <option value="lg">Large</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="preview-box">
+                                <button class="btn-primary preview-btn">Primary Button</button>
+                                <button class="btn-secondary preview-btn">Secondary Button</button>
+                                <button class="btn-success preview-btn">Success Button</button>
+                            </div>
+                        </div>
+
+                        <div class="ui-section">
+                            <h3><i class="fas fa-id-card"></i> Cards</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="cardRadius">Border Radius</label>
+                                    <select id="cardRadius" onchange="adminManager.updateUIElement('card-radius', this.value)">
+                                        <option value="8px">Small (8px)</option>
+                                        <option value="12px" selected>Medium (12px)</option>
+                                        <option value="16px">Large (16px)</option>
+                                        <option value="24px">Extra Large (24px)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="cardShadow">Shadow</label>
+                                    <select id="cardShadow" onchange="adminManager.updateUIElement('card-shadow', this.value)">
+                                        <option value="none">None</option>
+                                        <option value="sm" selected>Small</option>
+                                        <option value="md">Medium</option>
+                                        <option value="lg">Large</option>
+                                        <option value="xl">Extra Large</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="cardPadding">Padding</label>
+                                    <select id="cardPadding" onchange="adminManager.updateUIElement('card-padding', this.value)">
+                                        <option value="sm">Small</option>
+                                        <option value="md" selected>Medium</option>
+                                        <option value="lg">Large</option>
+                                        <option value="xl">Extra Large</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ui-section">
+                            <h3><i class="fas fa-edit"></i> Form Inputs</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="inputRadius">Border Radius</label>
+                                    <select id="inputRadius" onchange="adminManager.updateUIElement('input-radius', this.value)">
+                                        <option value="4px">Small (4px)</option>
+                                        <option value="8px" selected>Medium (8px)</option>
+                                        <option value="12px">Large (12px)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="inputBorder">Border Width</label>
+                                    <select id="inputBorder" onchange="adminManager.updateUIElement('input-border', this.value)">
+                                        <option value="1px" selected>Thin (1px)</option>
+                                        <option value="2px">Medium (2px)</option>
+                                        <option value="3px">Thick (3px)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typography Tab -->
+                <div class="admin-tab" id="tab-typography">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-font"></i> Typography</h2>
+                        <p>Customize fonts, sizes, and text styles</p>
+                    </div>
+
+                    <div class="typography-customizer">
+                        <div class="typography-section">
+                            <h3>Font Family</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="fontPrimary">Primary Font</label>
+                                    <select id="fontPrimary" onchange="adminManager.updateTypography('font-primary', this.value)">
+                                        <option value="Inter, sans-serif" selected>Inter</option>
+                                        <option value="Roboto, sans-serif">Roboto</option>
+                                        <option value="'Open Sans', sans-serif">Open Sans</option>
+                                        <option value="Lato, sans-serif">Lato</option>
+                                        <option value="Poppins, sans-serif">Poppins</option>
+                                        <option value="Montserrat, sans-serif">Montserrat</option>
+                                        <option value="'SF Pro Display', sans-serif">SF Pro Display</option>
+                                        <option value="system-ui, sans-serif">System UI</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="typography-section">
+                            <h3>Font Sizes</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="fontSizeBase">Base Size</label>
+                                    <input type="number" id="fontSizeBase" value="16" min="12" max="20" onchange="adminManager.updateTypography('font-size-base', this.value + 'px')">
+                                    <span class="unit">px</span>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="headingScale">Heading Scale</label>
+                                    <select id="headingScale" onchange="adminManager.updateTypography('heading-scale', this.value)">
+                                        <option value="1.2">Small (1.2)</option>
+                                        <option value="1.25" selected>Medium (1.25)</option>
+                                        <option value="1.333">Large (1.333)</option>
+                                        <option value="1.5">Extra Large (1.5)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="typography-section">
+                            <h3>Font Weights</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="fontWeightNormal">Normal Text</label>
+                                    <select id="fontWeightNormal" onchange="adminManager.updateTypography('font-weight-normal', this.value)">
+                                        <option value="300">Light (300)</option>
+                                        <option value="400" selected>Regular (400)</option>
+                                        <option value="500">Medium (500)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="fontWeightBold">Bold Text</label>
+                                    <select id="fontWeightBold" onchange="adminManager.updateTypography('font-weight-bold', this.value)">
+                                        <option value="600">Semi Bold (600)</option>
+                                        <option value="700" selected>Bold (700)</option>
+                                        <option value="800">Extra Bold (800)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App Settings Tab -->
+                <div class="admin-tab" id="tab-app-settings">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-sliders-h"></i> App Settings</h2>
+                        <p>Configure application behavior and defaults</p>
+                    </div>
+
+                    <div class="app-settings-container">
+                        <div class="settings-group">
+                            <h3><i class="fas fa-wallet"></i> Budget & Currency</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="defaultBudgetPrevious">Previous Month Default</label>
+                                    <input type="number" id="defaultBudgetPrevious" value="10000" onchange="adminManager.updateAppSetting('BUDGET_DEFAULTS.previous', this.value)">
+                                </div>
+                                <div class="setting-item">
+                                    <label for="defaultBudgetCurrent">Current Month Default</label>
+                                    <input type="number" id="defaultBudgetCurrent" value="10000" onchange="adminManager.updateAppSetting('BUDGET_DEFAULTS.current', this.value)">
+                                </div>
+                            </div>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="defaultBudgetNext">Next Month Default</label>
+                                    <input type="number" id="defaultBudgetNext" value="10000" onchange="adminManager.updateAppSetting('BUDGET_DEFAULTS.next', this.value)">
+                                </div>
+                                <div class="setting-item">
+                                    <label for="currencySymbol">Currency Symbol</label>
+                                    <input type="text" id="currencySymbol" value="₹" maxlength="3" onchange="adminManager.updateAppSetting('DEFAULT_CURRENCY', this.value)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3><i class="fas fa-save"></i> Auto-Save</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="autoSaveEnabled">Enable Auto-Save</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="autoSaveEnabled" checked onchange="adminManager.updateAppSetting('AUTO_SAVE_ENABLED', this.checked)">
+                                        <span class="toggle-slider"></span>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="autoSaveInterval">Auto-Save Interval (seconds)</label>
+                                    <input type="number" id="autoSaveInterval" value="30" min="5" max="300" onchange="adminManager.updateAppSetting('AUTO_SAVE_INTERVAL', this.value * 1000)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3><i class="fas fa-bell"></i> Notifications</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="toastDuration">Toast Duration (ms)</label>
+                                    <input type="number" id="toastDuration" value="3000" min="1000" max="10000" step="500" onchange="adminManager.updateAppSetting('TOAST_DURATION', this.value)">
+                                </div>
+                                <div class="setting-item">
+                                    <label for="animationDuration">Animation Duration (ms)</label>
+                                    <input type="number" id="animationDuration" value="300" min="100" max="1000" step="50" onchange="adminManager.updateAppSetting('ANIMATION_DURATION', this.value)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3><i class="fas fa-list"></i> Display Settings</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="itemsPerPage">Items Per Page</label>
+                                    <input type="number" id="itemsPerPage" value="50" min="10" max="200" onchange="adminManager.updateAppSetting('ITEMS_PER_PAGE', this.value)">
+                                </div>
+                                <div class="setting-item">
+                                    <label for="recentLimit">Recent Expenses Limit</label>
+                                    <input type="number" id="recentLimit" value="10" min="5" max="50" onchange="adminManager.updateAppSetting('RECENT_EXPENSES_LIMIT', this.value)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3><i class="fas fa-database"></i> Backup Settings</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="autoBackup">Auto Backup</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="autoBackup" checked onchange="adminManager.updateAppSetting('AUTO_BACKUP_ENABLED', this.checked)">
+                                        <span class="toggle-slider"></span>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="maxBackups">Max Backups</label>
+                                    <input type="number" id="maxBackups" value="10" min="1" max="50" onchange="adminManager.updateAppSetting('MAX_BACKUPS', this.value)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Budgets Tab -->
+                <div class="admin-tab active" id="tab-custom-budgets">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-calendar-alt"></i> Custom Duration Budgets</h2>
+                        <p>Create and manage non-overlapping custom budget periods</p>
+                    </div>
+
+                    <div class="app-settings-container">
+                        <div class="settings-group">
+                            <h3><i class="fas fa-plus-circle"></i> Add / Edit Custom Budget (Inline)</h3>
+                            <fieldset class="budget-form-fieldset">
+                                <div class="settings-row budget-row-header">
+                                    <div class="setting-item">
+                                        <label for="customBudgetName">Name (Optional)</label>
+                                        <input type="text" id="customBudgetName" placeholder="Auto: {Start Month} Budget">
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="customBudgetMode">Mode</label>
+                                        <select id="customBudgetMode" onchange="adminManager.onCustomBudgetModeChange()">
+                                            <option value="date-range">Date Range</option>
+                                            <option value="fixed-days">Fixed Days</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="settings-row budget-row-dates">
+                                    <div class="setting-item">
+                                        <label for="customBudgetStartDate">Start Date*</label>
+                                        <input type="date" id="customBudgetStartDate" required>
+                                    </div>
+                                    <div class="setting-item" id="customBudgetEndDateWrap">
+                                        <label for="customBudgetEndDate">End Date*</label>
+                                        <input type="date" id="customBudgetEndDate" required>
+                                    </div>
+                                    <div class="setting-item" id="customBudgetDaysWrap" style="display: none;">
+                                        <label for="customBudgetDays">Days*</label>
+                                        <input type="number" id="customBudgetDays" min="1" placeholder="e.g. 30" required>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="customBudgetAmount">Amount*</label>
+                                        <input type="number" id="customBudgetAmount" min="0.01" step="0.01" placeholder="e.g. 15000" required>
+                                    </div>
+                                </div>
+
+                                <div class="settings-row budget-row-actions">
+                                    <input type="hidden" id="customBudgetEditId">
+                                    <div class="settings-actions-inline">
+                                        <button type="button" class="btn-primary" onclick="adminManager.saveCustomBudgetInline()">
+                                            <i class="fas fa-save"></i> Save Budget
+                                        </button>
+                                        <button type="button" class="btn-secondary" onclick="adminManager.resetCustomBudgetInlineForm()">
+                                            <i class="fas fa-undo"></i> Reset
+                                        </button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3><i class="fas fa-filter"></i> Budget List</h3>
+                            <div class="settings-row">
+                                <div class="setting-item">
+                                    <label for="customBudgetStatusFilter">Status Filter</label>
+                                    <select id="customBudgetStatusFilter" onchange="adminManager.renderCustomBudgets()">
+                                        <option value="all">All</option>
+                                        <option value="active">Active</option>
+                                        <option value="upcoming">Upcoming</option>
+                                        <option value="completed">Completed</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="data-table-container">
+                                <table class="data-table" id="customBudgetsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Mode</th>
+                                            <th>Period</th>
+                                            <th>Amount</th>
+                                            <th>Spent</th>
+                                            <th>Remaining</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="customBudgetsTableBody">
+                                        <!-- Dynamic content -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Toggles Tab -->
+                <div class="admin-tab" id="tab-features">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-toggle-on"></i> Feature Toggles</h2>
+                        <p>Enable or disable application features</p>
+                    </div>
+
+                    <div class="features-container">
+                        <div class="feature-group">
+                            <h3><i class="fas fa-chart-line"></i> Dashboard Features</h3>
+                            <div class="feature-toggle">
+                                <div class="feature-info">
+                                    <strong>Category Chart</strong>
+                                    <p>Show category distribution chart</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="featureCategoryChart" checked onchange="adminManager.toggleFeature('categoryChart', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </div>
+                            <div class="feature-toggle">
+                                <div class="feature-info">
+                                    <strong>Trend Chart</strong>
+                                    <p>Show spending trend over time</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="featureTrendChart" checked onchange="adminManager.toggleFeature('trendChart', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </div>
+                            <div class="feature-toggle">
+                                <div class="feature-info">
+                                    <strong>Quick Stats</strong>
+                                    <p>Show statistics cards on dashboard</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="featureQuickStats" checked onchange="adminManager.toggleFeature('quickStats', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feature-group">
+                            <h3><i class="fas fa-plus-circle"></i> Expense Management</h3>
+                            <div class="feature-toggle">
+                                <div class="feature-info">
+                                    <strong>Subcategories</strong>
+                                    <p>Enable subcategory selection</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="featureSubcategories" checked onchange="adminManager.toggleFeature('subcategories', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </div>
+                            <div class="feature-toggle">
+                                <div class="feature-info">
+                                    <strong>Notes Field</strong>
+                                    <p>Show notes field in expense form</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="featureNotes" checked onchange="adminManager.toggleFeature('notes', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </div>
+                            <div class="feature-toggle">
+                                <div class="feature-info">
+                                    <strong>Expense Tags</strong>
+                                    <p>Allow adding custom tags</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="featureTags" onchange="adminManager.toggleFeature('tags', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feature-group">
+                            <h3><i class="fas fa-download"></i> Import/Export</h3>
+                            <div class="feature-toggle">
+                                <div class="feature-info">
+                                    <strong>Backup & Restore</strong>
+                                    <p>Enable data backup functionality</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="featureBackup" checked onchange="adminManager.toggleFeature('backup', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </div>
+                            <div class="feature-toggle">
+                                <div class="feature-info">
+                                    <strong>CSV Export</strong>
+                                    <p>Allow exporting to CSV format</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="featureCSVExport" checked onchange="adminManager.toggleFeature('csvExport', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text & Labels Tab -->
+                <div class="admin-tab" id="tab-text-labels">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-language"></i> Text & Labels</h2>
+                        <p>Customize all text and labels in the application</p>
+                    </div>
+
+                    <div class="text-labels-container">
+                        <div class="label-group">
+                            <h3><i class="fas fa-home"></i> App Identity</h3>
+                            <div class="label-item">
+                                <label for="labelAppName">Application Name</label>
+                                <input type="text" id="labelAppName" value="ExpenseApp" onchange="adminManager.updateLabel('APP_NAME', this.value)">
+                            </div>
+                            <div class="label-item">
+                                <label for="labelTagline">App Tagline</label>
+                                <input type="text" id="labelTagline" value="Track your expenses with ease" onchange="adminManager.updateLabel('APP_TAGLINE', this.value)">
+                            </div>
+                        </div>
+
+                        <div class="label-group">
+                            <h3><i class="fas fa-tags"></i> Form Labels</h3>
+                            <div class="label-item">
+                                <label for="labelCategory">Category Label</label>
+                                <input type="text" id="labelCategory" value="Category" onchange="adminManager.updateLabel('LABEL_CATEGORY', this.value)">
+                            </div>
+                            <div class="label-item">
+                                <label for="labelSubcategory">Subcategory Label</label>
+                                <input type="text" id="labelSubcategory" value="Subcategory" onchange="adminManager.updateLabel('LABEL_SUBCATEGORY', this.value)">
+                            </div>
+                            <div class="label-item">
+                                <label for="labelAmount">Amount Label</label>
+                                <input type="text" id="labelAmount" value="Amount" onchange="adminManager.updateLabel('LABEL_AMOUNT', this.value)">
+                            </div>
+                            <div class="label-item">
+                                <label for="labelDate">Date Label</label>
+                                <input type="text" id="labelDate" value="Date" onchange="adminManager.updateLabel('LABEL_DATE', this.value)">
+                            </div>
+                            <div class="label-item">
+                                <label for="labelDescription">Description Label</label>
+                                <input type="text" id="labelDescription" value="Description" onchange="adminManager.updateLabel('LABEL_DESCRIPTION', this.value)">
+                            </div>
+                        </div>
+
+                        <div class="label-group">
+                            <h3><i class="fas fa-square"></i> Button Labels</h3>
+                            <div class="label-item">
+                                <label for="labelAddBtn">Add Button</label>
+                                <input type="text" id="labelAddBtn" value="Add Expense" onchange="adminManager.updateLabel('LABEL_ADD_BTN', this.value)">
+                            </div>
+                            <div class="label-item">
+                                <label for="labelSaveBtn">Save Button</label>
+                                <input type="text" id="labelSaveBtn" value="Save" onchange="adminManager.updateLabel('LABEL_SAVE_BTN', this.value)">
+                            </div>
+                            <div class="label-item">
+                                <label for="labelCancelBtn">Cancel Button</label>
+                                <input type="text" id="labelCancelBtn" value="Cancel" onchange="adminManager.updateLabel('LABEL_CANCEL_BTN', this.value)">
+                            </div>
+                            <div class="label-item">
+                                <label for="labelDeleteBtn">Delete Button</label>
+                                <input type="text" id="labelDeleteBtn" value="Delete" onchange="adminManager.updateLabel('LABEL_DELETE_BTN', this.value)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File Manager Tab -->
+                <div class="admin-tab" id="tab-file-manager">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-folder-open"></i> File Manager</h2>
+                        <button class="btn-primary" onclick="adminManager.refreshFileList()">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div class="info-card" style="margin-bottom: 1.5rem;">
+                        <h3><i class="fas fa-info-circle"></i> About File Manager</h3>
+                        <p>View and manage all data stored in your browser's localStorage. This includes configurations, backups, expenses, and system data.</p>
+                        <div style="margin-top: 1rem; padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-md); font-size: 0.875rem;">
+                            <strong>File Types:</strong><br>
+                            • <strong>Auto Backup</strong> - Automatic backups created by the app<br>
+                            • <strong>Admin/App Config</strong> - Your settings and configurations<br>
+                            • <strong>Settings Backup</strong> - Backups created before importing<br>
+                            • <strong>App/Expenses Data</strong> - Your expenses and budget data<br>
+                            • <strong>Usage Stats</strong> - Smart ordering usage statistics<br>
+                            • <strong>Legacy/System</strong> - Old data format and system logs
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #fef3c7; border-left: 3px solid #f59e0b; border-radius: var(--radius-md); font-size: 0.875rem; color: #92400e;">
+                            <i class="fas fa-exclamation-triangle"></i> <strong>Warning:</strong> Editing or deleting files can cause data loss. Always download backups before making changes.
+                        </div>
+                    </div>
+
+                    <div class="files-grid" id="filesGrid">
+                        <!-- Files will be dynamically loaded here -->
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="admin-tab" id="tab-settings">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-cog"></i> Admin Settings</h2>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3><i class="fas fa-key"></i> Security</h3>
+                            <button class="btn-secondary" onclick="adminManager.changePasscode()">
+                                <i class="fas fa-key"></i> Change Passcode
+                            </button>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3><i class="fas fa-undo"></i> Reset Data</h3>
+                            <button class="btn-danger" onclick="adminManager.resetToDefaults()">
+                                <i class="fas fa-undo"></i> Reset All to Defaults
+                            </button>
+                            <p class="settings-help">Restore all settings, theme, and data to defaults</p>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3><i class="fas fa-skull-crossbones"></i> Danger Zone</h3>
+                            <button class="btn-danger" onclick="adminManager.clearAllAppData()">
+                                <i class="fas fa-trash-alt"></i> Clear All Expense Data
+                            </button>
+                            <p class="settings-help">Permanently deletes expenses, budget, and last backup metadata. Admin only.</p>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3><i class="fas fa-download"></i> Export Configuration</h3>
+                            <button class="btn-secondary" onclick="adminManager.exportConfig()">
+                                <i class="fas fa-download"></i> Export Full Config
+                            </button>
+                            <p class="settings-help">Download complete configuration as JSON</p>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3><i class="fas fa-upload"></i> Import Configuration</h3>
+                            <input type="file" id="importConfigFile" accept=".json" style="display: none;" onchange="adminManager.importConfig(this)">
+                            <button class="btn-secondary" onclick="document.getElementById('importConfigFile').click()">
+                                <i class="fas fa-upload"></i> Import Config
+                            </button>
+                            <p class="settings-help">Load complete configuration from JSON file</p>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3><i class="fas fa-code"></i> Developer Mode</h3>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="developerMode" onchange="adminManager.toggleDeveloperMode(this.checked)">
+                                <span class="toggle-slider"></span>
+                            </div>
+                            <p class="settings-help">Enable advanced debugging and console logs</p>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3><i class="fas fa-paint-roller"></i> Apply Custom CSS</h3>
+                            <button class="btn-secondary" onclick="adminManager.showCustomCSSEditor()">
+                                <i class="fas fa-code"></i> Custom CSS Editor
+                            </button>
+                            <p class="settings-help">Add your own custom CSS styles</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Category Modal -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-tags"></i> <span id="categoryModalTitle">Add Category</span></h3>
+                <button class="modal-close" onclick="adminManager.closeCategoryModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="categoryForm" onsubmit="return false;">
+                    <input type="hidden" id="categoryId">
+                    <div class="form-group">
+                        <label for="categoryValue">Value*</label>
+                        <input type="text" id="categoryValue" placeholder="e.g., Food" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryLabel">Label*</label>
+                        <input type="text" id="categoryLabel" placeholder="e.g., 🍔 Food & Dining" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryIcon">Icon (Font Awesome class)*</label>
+                        <input type="text" id="categoryIcon" placeholder="e.g., fas fa-utensils" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryColor">Color*</label>
+                        <input type="color" id="categoryColor" value="#667eea" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="adminManager.closeCategoryModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="adminManager.saveCategory()">
+                    <i class="fas fa-save"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Subcategory Modal -->
+    <div class="modal" id="subcategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sitemap"></i> <span id="subcategoryModalTitle">Add Subcategory</span></h3>
+                <button class="modal-close" onclick="adminManager.closeSubcategoryModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="subcategoryForm" onsubmit="return false;">
+                    <input type="hidden" id="subcategoryOldParent">
+                    <div class="form-group">
+                        <label for="subcategoryParent">Parent Category*</label>
+                        <select id="subcategoryParent" required>
+                            <!-- Dynamic options -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subcategoryValues">Subcategories* (one per line)</label>
+                        <textarea id="subcategoryValues" rows="5" placeholder="Fast Food&#10;Restaurants&#10;Groceries" required></textarea>
+                        <small>Enter one subcategory per line</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="adminManager.closeSubcategoryModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="adminManager.saveSubcategory()">
+                    <i class="fas fa-save"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-credit-card"></i> <span id="paymentModalTitle">Add Payment Method</span></h3>
+                <button class="modal-close" onclick="adminManager.closePaymentModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="paymentForm" onsubmit="return false;">
+                    <input type="hidden" id="paymentId">
+                    <div class="form-group">
+                        <label for="paymentValue">Value*</label>
+                        <input type="text" id="paymentValue" placeholder="e.g., Cash" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentLabel">Label*</label>
+                        <input type="text" id="paymentLabel" placeholder="e.g., 💵 Cash" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentIcon">Icon (Font Awesome class)*</label>
+                        <input type="text" id="paymentIcon" placeholder="e.g., fas fa-money-bill" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="adminManager.closePaymentModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="adminManager.savePayment()">
+                    <i class="fas fa-save"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- File Editor Modal -->
+    <div class="modal" id="fileEditorModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit File: <span id="fileEditorTitle"></span></h3>
+                <button class="modal-close" onclick="adminManager.closeFileEditor()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 1rem;">
+                    <label for="fileEditorName" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">File Name:</label>
+                    <input type="text" id="fileEditorName" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: var(--radius-md);">
+                </div>
+                <div>
+                    <label for="fileEditorContent" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">File Content (JSON):</label>
+                    <textarea id="fileEditorContent" rows="20" style="width: 100%; padding: 1rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); font-family: 'Courier New', monospace; font-size: 0.875rem;"></textarea>
+                </div>
+                <div style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.875rem;">
+                    <i class="fas fa-lightbulb"></i> Edit the JSON content carefully. Invalid JSON will not be saved.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="adminManager.closeFileEditor()">Cancel</button>
+                <button class="btn btn-secondary" onclick="adminManager.validateFileJSON()">
+                    <i class="fas fa-check-circle"></i> Validate JSON
+                </button>
+                <button class="btn btn-primary" onclick="adminManager.saveFileEdit()">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom CSS Editor Modal -->
+    <div class="modal" id="customCSSModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3><i class="fas fa-code"></i> Custom CSS Editor</h3>
+                <button class="modal-close" onclick="adminManager.closeCustomCSSModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">
+                    Add your own CSS styles to customize the application further. Changes will be saved and applied immediately.
+                </p>
+                <textarea id="customCSSEditor" rows="15" placeholder="/* Your custom CSS here */\n.btn-primary {\n    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n}"></textarea>
+                <div class="css-actions" style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                    <button class="btn-secondary" onclick="adminManager.clearCustomCSS()">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                    <button class="btn-secondary" onclick="adminManager.validateCSS()">
+                        <i class="fas fa-check-circle"></i> Validate
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="adminManager.closeCustomCSSModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="adminManager.saveCustomCSS()">
+                    <i class="fas fa-save"></i> Apply & Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Auto-restore backup data from server on first load -->
+    <script src="js/auto-restore.js"></script>
+
+    <script src="js/config.js"></script>
+    <script src="js/config-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/admin-manager.js"></script>
+    <script src="js/admin-extended.js"></script>
+</body>
+</html>

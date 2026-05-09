@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💾 Backup & Restore - ExpenseApp</title>
+    <meta name="description" content="Backup and restore your expense data securely">
+    <meta name="theme-color" content="#667eea">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/backup.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="backup">
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <button class="sidebar-overlay" type="button" onclick="closeSidebar()" aria-label="Close sidebar overlay"></button>
+    
+    <!-- Main Layout Container -->
+    <div class="layout-container">
+        <!-- Sidebar Component -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-wallet"></i>
+                    <span>ExpenseApp</span>
+                </div>
+                <button class="sidebar-close" onclick="closeSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="allexpense.html" class="nav-link">
+                    <i class="fas fa-list"></i>
+                    <span>All Expenses</span>
+                </a>
+                <a href="analytics.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="backup.html" class="nav-link active">
+                    <i class="fas fa-database"></i>
+                    <span>Backup & Restore</span>
+                </a>
+                
+                <div class="nav-divider"></div>
+                
+                <div class="nav-section-title">Settings</div>
+                <a href="admin.html" class="nav-link">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Admin Panel</span>
+                </a>
+                <button class="nav-link" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                    <span>Toggle Theme</span>
+                </button>
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="app-version">
+                    <i class="fas fa-code"></i>
+                    <span>Version 4.5.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">💾 Backup & Restore Center</h1>
+                    <p class="page-subtitle">Secure your data and restore when needed</p>
+                </div>
+                <div class="header-right">
+                    <div class="digital-clock">
+                        <div class="clock-time" id="clockTime">--:--:--</div>
+                        <div class="clock-date" id="clockDate">Loading...</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Backup Stats -->
+            <div class="backup-stats">
+                <div class="backup-stat-card">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="dataSize">0 KB</h4>
+                        <p>Total Data Size</p>
+                    </div>
+                </div>
+                
+                <div class="backup-stat-card">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="totalExpenses">0</h4>
+                        <p>Total Expenses</p>
+                    </div>
+                </div>
+                
+                <div class="backup-stat-card">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="lastBackupTime">Never</h4>
+                        <p>Last Backup</p>
+                    </div>
+                </div>
+                
+                <div class="backup-stat-card">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="dataStatus">Protected</h4>
+                        <p>Data Status</p>
+                    </div>
+                </div>
+
+                <div class="backup-stat-card">
+                    <div class="stat-icon-large" style="background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4 id="totalCustomBudgets">0</h4>
+                        <p>Custom Budgets</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup Actions Grid -->
+            <div class="backup-grid">
+                <!-- Export Backup -->
+                <div class="backup-action-card">
+                    <div class="action-header">
+                        <div class="action-icon" style="background: #10b981;">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3>Export Backup</h3>
+                    </div>
+                    <p>Download all your expense data as a JSON file. This creates a complete backup that you can store safely.</p>
+                    <button class="btn btn-primary" onclick="exportBackup()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                </div>
+
+                <!-- Import Backup -->
+                <div class="backup-action-card">
+                    <div class="action-header">
+                        <div class="action-icon" style="background: #3b82f6;">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <h3>Import Backup</h3>
+                    </div>
+                    <p>Restore your expense data from a previously exported JSON file. This will replace your current data.</p>
+                    <div class="import-mode-group" aria-label="Import mode">
+                        <label class="import-mode-option">
+                            <input type="checkbox" id="mergeModeCheckbox">
+                            <span>Enable Merge + Deduplicate (unchecked = replace current data)</span>
+                        </label>
+                    </div>
+                    <input type="file" id="importFile" accept=".json" multiple style="display: none;" onchange="importBackup(event)">
+                    <button class="btn btn-primary" onclick="document.getElementById('importFile').click()">
+                        <i class="fas fa-upload"></i> Import Data
+                    </button>
+                </div>
+
+                <!-- Auto Backup Settings -->
+                <div class="backup-action-card">
+                    <div class="action-header">
+                        <div class="action-icon" style="background: #f59e0b;">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h3>Auto Backup</h3>
+                    </div>
+                    <p>Automatically save your data to browser storage. Your data is always protected.</p>
+                    <div class="auto-backup-status">
+                        <i class="fas fa-check-circle" style="color: #10b981; font-size: 1.5rem;"></i>
+                        <span style="color: #10b981; font-weight: 600;">Active & Running</span>
+                    </div>
+                </div>
+
+                <!-- Clear Data -->
+                <div class="backup-action-card">
+                    <div class="action-header">
+                        <div class="action-icon" style="background: #ef4444;">
+                            <i class="fas fa-trash-alt"></i>
+                        </div>
+                        <h3>Clear Data</h3>
+                    </div>
+                    <p>For safety, permanent data deletion is available only in Admin Panel (passcode protected).</p>
+                    <a href="admin.html" class="btn btn-danger">
+                        <i class="fas fa-shield-alt"></i> Go to Admin Danger Zone
+                    </a>
+                </div>
+            </div>
+
+            <!-- Data Details -->
+            <div class="data-details-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-info-circle"></i> Data Information</h3>
+                </div>
+                <div class="card-body">
+                    <div class="data-details-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Storage Location</div>
+                            <div class="detail-value">Browser LocalStorage</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Data Format</div>
+                            <div class="detail-value">JSON</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">App Version</div>
+                            <div class="detail-value" id="appVersion">4.5.0</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Total Expenses</div>
+                            <div class="detail-value" id="detailExpensesCount">0</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Custom Budgets</div>
+                            <div class="detail-value" id="detailCustomBudgetCount">0</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Budget Set</div>
+                            <div class="detail-value" id="detailBudget">₹0</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Data Size</div>
+                            <div class="detail-value" id="detailDataSize">0 KB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup Instructions -->
+            <div class="instructions-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-question-circle"></i> How to Use Backup & Restore</h3>
+                </div>
+                <div class="card-body">
+                    <div class="instructions-grid">
+                        <div class="instruction-item">
+                            <div class="instruction-number">1</div>
+                            <div class="instruction-content">
+                                <h4>Export Regularly</h4>
+                                <p>Click "Export Data" to download a backup file. Save it to a safe location on your computer or cloud storage.</p>
+                            </div>
+                        </div>
+                        <div class="instruction-item">
+                            <div class="instruction-number">2</div>
+                            <div class="instruction-content">
+                                <h4>Keep Multiple Backups</h4>
+                                <p>Maintain several backup copies in different locations for maximum safety.</p>
+                            </div>
+                        </div>
+                        <div class="instruction-item">
+                            <div class="instruction-number">3</div>
+                            <div class="instruction-content">
+                                <h4>Restore When Needed</h4>
+                                <p>Use "Import Data" to restore from a backup file. This will replace your current data.</p>
+                            </div>
+                        </div>
+                        <div class="instruction-item">
+                            <div class="instruction-number">4</div>
+                            <div class="instruction-content">
+                                <h4>Auto-Save Active</h4>
+                                <p>Your data is automatically saved to browser storage every 30 seconds.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Processing Panel -->
+    <div class="processing-overlay" id="processingOverlay" aria-live="polite" aria-hidden="true">
+        <div class="processing-card">
+            <div class="processing-spinner" aria-hidden="true"></div>
+            <h3 id="processingTitle">Processing Backup...</h3>
+            <p id="processingMessage">Preparing...</p>
+            <progress class="processing-progress-track" value="0" max="100" id="processingProgressBar"></progress>
+            <div class="processing-percent" id="processingPercent">0%</div>
+        </div>
+    </div>
+
+    <!-- Duplicate Resolution Popup -->
+    <div class="duplicate-modal-overlay" id="duplicateModalOverlay" aria-hidden="true">
+        <dialog class="duplicate-modal" id="duplicateModal" aria-labelledby="duplicateModalTitle">
+            <h3 id="duplicateModalTitle">Duplicates Detected During Merge</h3>
+            <p id="duplicateModalMessage">Choose which records to keep when duplicates are found.</p>
+            <div class="duplicate-stats">
+                <div class="duplicate-stat-item">
+                    <strong id="duplicateCountTotal">0</strong>
+                    <span>Total Duplicates</span>
+                </div>
+                <div class="duplicate-stat-item">
+                    <strong id="duplicateCountById">0</strong>
+                    <span>Matched by ID</span>
+                </div>
+                <div class="duplicate-stat-item">
+                    <strong id="duplicateCountByTimestamp">0</strong>
+                    <span>Matched by Timestamp</span>
+                </div>
+            </div>
+            <div class="duplicate-modal-actions">
+                <label class="duplicate-choice-option">
+                    <input type="checkbox" id="dupPreferImportedCheck">
+                    <span>Prefer Imported record for duplicates (unchecked = keep existing)</span>
+                </label>
+                <button class="btn btn-primary" type="button" id="applyDuplicateChoiceBtn">Apply Selection</button>
+                <button class="btn btn-danger" type="button" id="cancelDuplicateMergeBtn">Cancel</button>
+            </div>
+        </dialog>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+
+    <!-- Auto-restore backup data from server on first load -->
+    <script src="js/auto-restore.js"></script>
+
+    <script src="js/config.js"></script>
+    <script src="js/config-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/expense-tracker.js"></script>
+    <script src="js/backup.js"></script>
+</body>
+</html>

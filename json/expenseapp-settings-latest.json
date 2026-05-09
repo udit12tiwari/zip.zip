@@ -1,0 +1,271 @@
+{
+  "version": "1.0.0",
+  "timestamp": "2026-03-05T05:23:49.283Z",
+  "appName": "ExpenseApp",
+  "data": {
+    "categories": [
+      {
+        "value": "Food",
+        "label": "🍔 Food",
+        "icon": "fas fa-utensils",
+        "color": "#41d84b"
+      },
+      {
+        "value": "Housing",
+        "label": "🏠 Housing",
+        "color": "#10b981",
+        "icon": "fas fa-home"
+      },
+      {
+        "value": "Utilities",
+        "label": "💡 Utilities",
+        "color": "#f59e0b",
+        "icon": "fas fa-bolt"
+      },
+      {
+        "value": "Groceries",
+        "label": "🛒 Groceries",
+        "color": "#22c55e",
+        "icon": "fas fa-shopping-cart"
+      },
+      {
+        "value": "Healthcare",
+        "label": "🏥 Healthcare",
+        "color": "#10b981",
+        "icon": "fas fa-heartbeat"
+      },
+      {
+        "value": "Transport",
+        "label": "🚗 Travel",
+        "color": "#3b82f6",
+        "icon": "fas fa-car"
+      },
+      {
+        "value": "Entertainment",
+        "label": "🎬 Entertainment",
+        "color": "#ec4899",
+        "icon": "fas fa-film"
+      },
+      {
+        "value": "Shopping",
+        "label": "🛍️ Shopping",
+        "color": "#8b5cf6",
+        "icon": "fas fa-shopping-bag"
+      },
+      {
+        "value": "Gifts",
+        "label": "🎁 Gifts",
+        "icon": "fas fa-gift",
+        "color": "#f97316"
+      },
+      {
+        "value": "Family",
+        "label": "👨‍👩‍👧 Family",
+        "color": "#06b6d4",
+        "icon": "fas fa-users"
+      },
+      {
+        "value": "Vehicle",
+        "label": "🚗 Vehicle",
+        "color": "#14b8a6",
+        "icon": "fas fa-car"
+      },
+      {
+        "value": "Debt",
+        "label": "💸 Debt",
+        "color": "#dc2626",
+        "icon": "fas fa-hand-holding-usd"
+      },
+      {
+        "value": "Loan",
+        "label": "💰 Loan",
+        "color": "#65a30d",
+        "icon": "fas fa-money-bill-wave"
+      },
+      {
+        "value": "Investment",
+        "label": "💼 Investment",
+        "color": "#84cc16",
+        "icon": "fas fa-chart-line"
+      },
+      {
+        "value": "Savings",
+        "label": "🐷 Savings",
+        "color": "#059669",
+        "icon": "fas fa-piggy-bank"
+      },
+      {
+        "value": "Cashback",
+        "label": "🪙 Cashback",
+        "icon": "fas fa-coins",
+        "color": "#84cc16"
+      },
+      {
+        "value": "Other",
+        "label": "📌 Other",
+        "color": "#64748b",
+        "icon": "fas fa-ellipsis-h"
+      }
+    ],
+    "subcategories": {
+      "Food": [
+        "Breakfast",
+        "Lunch",
+        "Dinner",
+        "Snacks",
+        "Fast Food",
+        "Restaurants",
+        "Dining Out",
+        "Coffee/Tea"
+      ],
+      "Housing": [
+        "Rent/EMI",
+        "Property Tax",
+        "Home Insurance",
+        "Maintenance Fee"
+      ],
+      "Utilities": [
+        "Electricity",
+        "Water",
+        "Gas",
+        "Internet",
+        "Phone/Mobile",
+        "Cable TV"
+      ],
+      "Groceries": [
+        "Fresh Produce",
+        "Packaged Items",
+        "Dairy",
+        "Meat/Fish",
+        "Beverages",
+        "Household Items"
+      ],
+      "Healthcare": [
+        "Medicine",
+        "Doctor Visit",
+        "Lab Tests",
+        "Insurance"
+      ],
+      "Transport": [
+        "Auto",
+        "Cab",
+        "Bike Taxi",
+        "Bus",
+        "Train",
+        "Fuel",
+        "Parking",
+        "Toll"
+      ],
+      "Entertainment": [
+        "Movies",
+        "Gaming",
+        "Streaming Services",
+        "Events"
+      ],
+      "Shopping": [
+        "Clothing",
+        "Electronics",
+        "Accessories",
+        "Home Items"
+      ],
+      "Family": [
+        "Education",
+        "Kids Activities",
+        "School Fees",
+        "Books",
+        "Tuition",
+        "Daycare"
+      ],
+      "Vehicle": [
+        "Fuel",
+        "Service/Repair",
+        "Insurance",
+        "Registration",
+        "Accessories"
+      ],
+      "Debt": [
+        "Lent to Friend",
+        "Lent to Family",
+        "Personal Loan Given",
+        "Business Loan Given",
+        "Advance Payment"
+      ],
+      "Loan": [
+        "Borrowed from Friend",
+        "Borrowed from Family",
+        "Personal Loan Taken",
+        "Credit Card Payment",
+        "EMI Payment"
+      ],
+      "Investment": [
+        "Mutual Funds",
+        "Stocks",
+        "Fixed Deposit",
+        "Gold",
+        "Real Estate",
+        "SIP"
+      ],
+      "Savings": [
+        "Emergency Fund",
+        "Retirement",
+        "Education Fund",
+        "Vacation Fund",
+        "General Savings"
+      ],
+      "Cashback": [
+        "Refund",
+        "Reward Points",
+        "Discount",
+        "Coupon",
+        "Split part"
+      ],
+      "Other": [
+        "Miscellaneous",
+        "Personal Care",
+        "Pets",
+        "Charity",
+        "Bank Fees"
+      ],
+      "Gifts": [
+        "Sweets",
+        "Wedding"
+      ]
+    },
+    "paymentMethods": [
+      {
+        "value": "Cash",
+        "label": "💵 Cash",
+        "icon": "fas fa-money-bill-wave"
+      },
+      {
+        "value": "Credit Card",
+        "label": "💳 Credit Card",
+        "icon": "fas fa-credit-card"
+      },
+      {
+        "value": "Debit Card",
+        "label": "💳 Debit Card",
+        "icon": "fas fa-credit-card"
+      },
+      {
+        "value": "UPI",
+        "label": "📱 UPI",
+        "icon": "fas fa-mobile-alt"
+      },
+      {
+        "value": "Net Banking",
+        "label": "🏦 Net Banking",
+        "icon": "fas fa-university"
+      }
+    ]
+  },
+  "appearance": {
+    "theme": null,
+    "customCSS": null,
+    "uiSettings": null
+  },
+  "settings": {
+    "passcode": "1234",
+    "lastModified": "2026-03-05T05:23:49.283Z"
+  }
+}
